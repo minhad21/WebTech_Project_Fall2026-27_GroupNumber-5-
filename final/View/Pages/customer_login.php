@@ -1,4 +1,8 @@
 
+<?php
+require_once __DIR__ . "/../../Controller/Customer_Login_Controller.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,19 +17,16 @@
 
 <body>
 
-    
     <header>
         <div class="logo">
             <h2>Eventora</h2>
         </div>
 
         <nav class="nav-links">
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
         </nav>
     </header>
 
-
-    
     <section class="login-section">
 
         <div class="login-container">
@@ -33,52 +34,65 @@
             <h1>Welcome Back!</h1>
             <p class="subtitle">Login to your Eventora account</p>
 
-            <form id="loginForm" onsubmit="return customerLoginUser()">
+            <form id="loginForm" method="POST" action=""
+                  onsubmit="return customerLoginUser()">
 
                 <div class="form-group">
                     <label for="username">Username or Email</label>
 
-                    <input type="text" id="username"
-                    placeholder="Enter your username or email">
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username or email"
+                        value="<?php echo htmlspecialchars($UserName); ?>"
+                    >
 
-                    <p class="error" id="usernameError"></p>
+                    <p class="error" id="usernameError">
+                        <?php echo $UserNameError; ?>
+                    </p>
                 </div>
-
 
                 <div class="form-group">
                     <label for="password">Password</label>
 
-                    <input type="password" id="password"
-                    placeholder="Enter your password">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                    >
 
-                    <p class="error" id="passwordError"></p>
+                    <p class="error" id="passwordError">
+                        <?php echo $PasswordError; ?>
+                    </p>
                 </div>
 
-                <p class="error" id="loginError"></p>
+                <p class="error" id="loginError">
+                    <?php echo $Message; ?>
+                </p>
 
                 <button type="submit" class="login-btn">
                     Login
                 </button>
 
                 <button type="reset" class="login-btn" onclick="resetForm()">
-                 Reset
+                    Reset
                 </button>
 
                 <p class="register-link">
                     Don't have an account?
-                    <a href="customer_registration.html">Register Now</a>
+                    <a href="CustomerRegistration.php">Register Now</a>
                 </p>
 
             </form>
 
-            <a href="index.html" class="back-home">Back to Home</a>
+            <a href="index.php" class="back-home">Back to Home</a>
 
         </div>
 
     </section>
 
-
-    
     <footer>
         <p>© 2026 Eventora. All Rights Reserved.</p>
     </footer>
