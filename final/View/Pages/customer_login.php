@@ -11,8 +11,8 @@ require_once __DIR__ . "/../../Controller/Customer_Login_Controller.php";
 
     <title>Login - Eventora</title>
 
-    <link rel="stylesheet" href="css/customer_login.css">
-    <script src="js/customer_login.js" defer></script>
+    <link rel="stylesheet" href="../Design/customer_login.css">
+    <script src="../JavaScript/customer_login.js" defer></script>
 </head>
 
 <body>

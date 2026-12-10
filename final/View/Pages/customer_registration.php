@@ -10,8 +10,8 @@ require_once __DIR__ . "/../../Controller/Customer_Registration_Controller.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="css/customer_registration.css">
-    <script src="js/customer_registration.js" defer></script>
+    <link rel="stylesheet" href="../Design/customer_registration.css">
+    <script src="../JavaScript/customer_registration.js" defer></script>
 
     <title>Eventora - Customer Registration Form</title>
 </head>
@@ -186,7 +186,7 @@ require_once __DIR__ . "/../../Controller/Customer_Registration_Controller.php";
 
         <p class="login-link">
             Already have an account?
-            <a href="CustomerLogin.php">Login Here</a>
+            <a href="Customer_login.php">Login Here</a>
         </p>
 
     </div>
