@@ -1,18 +1,15 @@
 
 <?php
+
 require_once __DIR__ . "/../Model/customer_db.php";
 
 function validateName($Name)
 {
     if($Name == "")
-    {
         return "Name Required";
-    }
 
     if(!preg_match("/^[a-zA-Z][a-zA-Z .]{2,49}$/", $Name))
-    {
         return "Enter a valid name";
-    }
 
     return "";
 }
@@ -20,14 +17,10 @@ function validateName($Name)
 function validateAge($Age)
 {
     if($Age == "")
-    {
         return "Age Required";
-    }
 
-    if(!is_numeric($Age) || $Age < 18 || $Age > 100)
-    {
+    if(!ctype_digit($Age) || (int)$Age < 18 || (int)$Age > 100)
         return "Enter a valid age between 18 and 100";
-    }
 
     return "";
 }
@@ -35,14 +28,10 @@ function validateAge($Age)
 function validateEmail($Email)
 {
     if($Email == "")
-    {
         return "Email Is Required";
-    }
 
     if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
-    {
         return "Enter a Valid Email Address";
-    }
 
     return "";
 }
@@ -50,14 +39,10 @@ function validateEmail($Email)
 function validateGender($Gender)
 {
     if($Gender == "")
-    {
         return "Gender Is Required";
-    }
 
-    if(!in_array($Gender, ["Male", "Female"]))
-    {
+    if(!in_array($Gender, ["Male", "Female"], true))
         return "Invalid Gender";
-    }
 
     return "";
 }
@@ -65,11 +50,12 @@ function validateGender($Gender)
 function validateDOB($DOB)
 {
     if($DOB == "")
-    {
         return "Date of Birth Required";
-    }
 
-    if(strtotime($DOB) === false || strtotime($DOB) >= strtotime("today"))
+    $date = DateTime::createFromFormat("Y-m-d", $DOB);
+
+    if(!$date || $date->format("Y-m-d") !== $DOB ||
+       $date >= new DateTime("today"))
     {
         return "Enter a valid Date of Birth";
     }
@@ -80,14 +66,10 @@ function validateDOB($DOB)
 function validatePhone($Phone)
 {
     if($Phone == "")
-    {
         return "Phone Number Required";
-    }
 
     if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/", $Phone))
-    {
         return "Enter a valid Bangladeshi phone number";
-    }
 
     return "";
 }
@@ -95,26 +77,17 @@ function validatePhone($Phone)
 function validateAddress($Address)
 {
     if($Address == "")
-    {
         return "Address Required";
-    }
 
     return "";
 }
 
 function validateCountry($Country)
 {
-    if($Country == "")
-    {
-        return "Country Is Required";
-    }
-
     $validCountries = ["Bangladesh", "USA", "UK", "Australia", "Japan"];
 
-    if(!in_array($Country, $validCountries))
-    {
-        return "Invalid Country";
-    }
+    if(!in_array($Country, $validCountries, true))
+        return "Please select a valid country";
 
     return "";
 }
@@ -122,14 +95,10 @@ function validateCountry($Country)
 function validateUserName($UserName)
 {
     if($UserName == "")
-    {
         return "Username Is Required";
-    }
 
     if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName))
-    {
         return "Username must be 4-20 characters";
-    }
 
     return "";
 }
@@ -137,19 +106,13 @@ function validateUserName($UserName)
 function validatePassword($Password)
 {
     if($Password == "")
-    {
         return "Password Is Required";
-    }
 
     if(strlen($Password) < 8)
-    {
         return "Password Must be at least 8 characters";
-    }
 
     if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
-    {
         return "Password must contain uppercase, lowercase, number and special character";
-    }
 
     return "";
 }
@@ -157,20 +120,17 @@ function validatePassword($Password)
 function validateConfirmPassword($Password, $ConfirmPassword)
 {
     if($ConfirmPassword == "")
-    {
         return "Confirm Password Is Required";
-    }
 
     if($Password !== $ConfirmPassword)
-    {
         return "Passwords do not match";
-    }
 
     return "";
 }
 
 
-// Variables
+// Initialize variables
+
 $Name = $Age = $Email = $Gender = $DOB = "";
 $Phone = $Address = $Country = $UserName = "";
 $Password = $ConfirmPassword = "";
@@ -178,9 +138,10 @@ $Password = $ConfirmPassword = "";
 $NameError = $AgeError = $EmailError = $GenderError = "";
 $DOBError = $PhoneError = $AddressError = $CountryError = "";
 $UserNameError = $PasswordError = $ConfirmPasswordError = "";
+$RegistrationError = "";
 
 
-if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+if($_SERVER["REQUEST_METHOD"] === "POST")
 {
     $Name = trim($_POST["Name"] ?? "");
     $Age = trim($_POST["Age"] ?? "");
@@ -195,7 +156,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $ConfirmPassword = $_POST["confirmPassword"] ?? "";
 
 
-    // Validation
+    // Server-side validation
+
     $NameError = validateName($Name);
     $AgeError = validateAge($Age);
     $EmailError = validateEmail($Email);
@@ -209,7 +171,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
 
 
-    // Database operation
+    // Check all validation results
+
     if(
         $NameError == "" &&
         $AgeError == "" &&
@@ -224,32 +187,41 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $ConfirmPasswordError == ""
     )
     {
-        $db = new Database();
+        try
+        {
+            $db = new Database();
 
-        if($db->userExist($UserName, $Email))
-        {
-            $UserNameError = "Username or Email Already Exist";
+            if($db->userExist($UserName, $Email))
+            {
+                $UserNameError = "Username or Email Already Exist";
+            }
+            else if($db->createuser(
+                $Name,
+                (int)$Age,
+                $Email,
+                $Gender,
+                $DOB,
+                $Phone,
+                $Address,
+                $Country,
+                $UserName,
+                $Password
+            ))
+            {
+                header("Location: customer_login.php");
+                exit();
+            }
+            else
+            {
+                $RegistrationError = "Database could not save your information.";
+            }
         }
-        else if($db->createuser(
-            $Name,
-            $Age,
-            $Email,
-            $Gender,
-            $DOB,
-            $Phone,
-            $Address,
-            $Country,
-            $UserName,
-            $Password
-        ))
+        catch(Throwable $e)
         {
-            header("Location: CustomerLogin.php");
-            exit();
-        }
-        else
-        {
-            $UserNameError = "Registration Failed, try again";
+            error_log($e->getMessage());
+            $RegistrationError = "Registration failed due to a server error. Please try again.";
         }
     }
 }
+
 ?>

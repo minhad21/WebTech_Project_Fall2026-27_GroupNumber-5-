@@ -25,7 +25,7 @@ require_once __DIR__ . "/../../Controller/Customer_Registration_Controller.php";
             <h2>Customer Registration Form</h2>
         </div>
 
-        <form id="customerregistrationForm" method="POST" action="" onsubmit="return collect_data()">
+        <form id="customerregistrationForm" method="POST" action="">
 
             <fieldset>
                 <legend>Customer's Personal Information</legend>

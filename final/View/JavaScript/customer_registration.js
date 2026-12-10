@@ -17,228 +17,224 @@ function collect_data()
        validDOB && validPhone && validAddress && validCountry &&
        validUsername && validPassword && validConfirmPassword)
     {
-        alert("Registration Successful!");
-        return false;
+        return true; // Allow PHP form submission
     }
-    else
-    {
-        return false;
-    }
+
+    return false;
 }
 
 
 function validateName()
 {
     let name = document.getElementById("Name").value.trim();
-    let Error = document.getElementById("NameError");
+    let error = document.getElementById("NameError");
 
-    if(name == "")
+    if(name === "")
     {
-        Error.innerHTML = "Name is required";
+        error.innerHTML = "Name is required";
         return false;
     }
-    else
+
+    if(!/^[a-zA-Z][a-zA-Z .]{2,49}$/.test(name))
     {
-        Error.innerHTML = "Valid Name: " + name;
-        return true;
+        error.innerHTML = "Enter a valid name (3-50 characters)";
+        return false;
     }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validAgeFunc()
 {
-    let age = Number(document.getElementById("Age").value);
-    let Error = document.getElementById("AgeError");
+    let value = document.getElementById("Age").value;
+    let age = Number(value);
+    let error = document.getElementById("AgeError");
 
-    if(document.getElementById("Age").value == "")
+    if(value === "")
     {
-        Error.innerHTML = "Age is required";
+        error.innerHTML = "Age is required";
         return false;
     }
-    else if(age <= 18 || age >= 55)
+
+    if(!Number.isInteger(age) || age < 18 || age > 100)
     {
-        Error.innerHTML = "Enter age between 18 and 55";
+        error.innerHTML = "Enter age between 18 and 100";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Valid Age: " + age;
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validateEmail()
 {
     let email = document.getElementById("Email").value.trim();
-    let Error = document.getElementById("EmailError");
+    let error = document.getElementById("EmailError");
 
-    if(email == "")
+    if(email === "")
     {
-        Error.innerHTML = "Email is required";
+        error.innerHTML = "Email is required";
         return false;
     }
-    else if(!email.includes("@") || !email.includes("."))
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     {
-        Error.innerHTML = "Enter a valid email";
+        error.innerHTML = "Enter a valid email address";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Valid Email: " + email;
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validateGender()
 {
-    let Error = document.getElementById("GenderError");
-
     let male = document.getElementById("Male");
     let female = document.getElementById("Female");
+    let error = document.getElementById("GenderError");
 
-    if(male.checked == false && female.checked == false)
+    if(!male.checked && !female.checked)
     {
-        Error.innerHTML = "Please select your gender";
+        error.innerHTML = "Please select your gender";
         return false;
     }
-    else
-    {
-        if(male.checked)
-        {
-            Error.innerHTML = "Selected Gender: Male";
-        }
-        else
-        {
-            Error.innerHTML = "Selected Gender: Female";
-        }
 
-        return true;
-    }
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validateDOB()
 {
     let dob = document.getElementById("DOB").value;
-    let Error = document.getElementById("DOBError");
+    let error = document.getElementById("DOBError");
 
-    if(dob == "")
+    if(dob === "")
     {
-        Error.innerHTML = "Date of birth is required";
+        error.innerHTML = "Date of birth is required";
         return false;
     }
-    else if(new Date(dob) >= new Date())
+
+    let selectedDate = new Date(dob + "T00:00:00");
+
+    if(isNaN(selectedDate.getTime()) || selectedDate >= new Date(new Date().toDateString()))
     {
-        Error.innerHTML = "Enter a valid date of birth";
+        error.innerHTML = "Enter a valid date of birth";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Valid Date of Birth: " + dob;
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validatePhone()
 {
     let phone = document.getElementById("Phone").value.trim();
-    let Error = document.getElementById("PhoneError");
+    let error = document.getElementById("PhoneError");
 
-    if(phone == "")
+    if(phone === "")
     {
-        Error.innerHTML = "Phone number is required";
+        error.innerHTML = "Phone number is required";
         return false;
     }
-    else if(!/^01[3-9][0-9]{8}$/.test(phone))
+
+    if(!/^(?:\+88|88)?01[3-9]\d{8}$/.test(phone))
     {
-        Error.innerHTML = "Enter a valid 11-digit phone number";
+        error.innerHTML = "Enter a valid Bangladeshi phone number";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Valid Phone: " + phone;
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validateAddress()
 {
     let address = document.getElementById("Address").value.trim();
-    let Error = document.getElementById("AddressError");
+    let error = document.getElementById("AddressError");
 
-    if(address == "")
+    if(address === "")
     {
-        Error.innerHTML = "Address is required";
+        error.innerHTML = "Address is required";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Valid Address: " + address;
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validateCountry()
 {
     let country = document.getElementById("Country").value;
-    let Error = document.getElementById("CountryError");
+    let error = document.getElementById("CountryError");
 
-    if(country == "")
+    let validCountries = ["Bangladesh", "USA", "UK", "Australia", "Japan"];
+
+    if(!validCountries.includes(country))
     {
-        Error.innerHTML = "Please select a country";
+        error.innerHTML = "Please select a valid country";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Selected Country: " + country;
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validateUsername()
 {
     let username = document.getElementById("username").value.trim();
-    let Error = document.getElementById("UsernameError");
+    let error = document.getElementById("UsernameError");
 
-    if(username == "")
+    if(username === "")
     {
-        Error.innerHTML = "Username is required";
+        error.innerHTML = "Username is required";
         return false;
     }
-    else
+
+    if(!/^[a-zA-Z0-9_]{4,20}$/.test(username))
     {
-        Error.innerHTML = "Valid Username: " + username;
-        return true;
+        error.innerHTML = "Username must be 4-20 characters";
+        return false;
     }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
 function validatePassword()
 {
     let password = document.getElementById("password").value;
-    let Error = document.getElementById("PasswordError");
+    let error = document.getElementById("PasswordError");
 
-    if(password == "")
+    if(password === "")
     {
-        Error.innerHTML = "Password is required";
+        error.innerHTML = "Password is required";
         return false;
     }
-    else if(password.length < 6)
+
+    if(password.length < 8)
     {
-        Error.innerHTML = "Password must be at least 6 characters";
+        error.innerHTML = "Password must be at least 8 characters";
         return false;
     }
-    else
+
+    if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(password))
     {
-        Error.innerHTML = "Password is valid";
-        return true;
+        error.innerHTML = "Password needs uppercase, lowercase, number and special character";
+        return false;
     }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
@@ -246,23 +242,22 @@ function validateConfirmPassword()
 {
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
-    let Error = document.getElementById("ConfirmPasswordError");
+    let error = document.getElementById("ConfirmPasswordError");
 
-    if(confirmPassword == "")
+    if(confirmPassword === "")
     {
-        Error.innerHTML = "Please confirm your password";
+        error.innerHTML = "Please confirm your password";
         return false;
     }
-    else if(password != confirmPassword)
+
+    if(password !== confirmPassword)
     {
-        Error.innerHTML = "Passwords do not match";
+        error.innerHTML = "Passwords do not match";
         return false;
     }
-    else
-    {
-        Error.innerHTML = "Password matched successfully";
-        return true;
-    }
+
+    error.innerHTML = "";
+    return true;
 }
 
 
@@ -274,8 +269,8 @@ function resetForm()
         "UsernameError", "PasswordError", "ConfirmPasswordError"
     ];
 
-    for(let i = 0; i < errors.length; i++)
+    errors.forEach(function(id)
     {
-        document.getElementById(errors[i]).innerHTML = "";
-    }
+        document.getElementById(id).innerHTML = "";
+    });
 }
