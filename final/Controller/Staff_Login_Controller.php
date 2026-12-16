@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Model/staff_db.php";
+require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 

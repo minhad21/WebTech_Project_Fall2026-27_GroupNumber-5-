@@ -4,7 +4,7 @@ class Database{
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "eventora-staff";
+    private $dbname = "Eventora";
 
     private $conn;
     public function __construct()
