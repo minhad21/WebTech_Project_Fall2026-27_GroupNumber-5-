@@ -2,7 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Georgia, serif;
+    font-family:'Times New Roman', Times, serif;
 }
 
 body {
@@ -12,18 +12,21 @@ body {
 
 /* Header */
 header {
-    background-color: #800000;
-    color: white;
+    /*background-color: #800000;*/
+    color: black;
     padding: 20px 7%;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .logo h2 {
-    color: white;
-    font-size: 28px;
+    color:  #800000;
+    font-size: 40px;
+    border: 2px solid #800000;
+    padding: 10px 10px;
+    box-shadow: #800000 0px 4px 8px;
 }
 
 nav a {
@@ -40,7 +43,7 @@ nav a:hover {
 .login-container {
     background-color: white;
     width: 90%;
-    max-width: 520px;
+    max-width: 650px;
     margin: 60px auto;
     padding: 45px 50px;
     border-radius: 8px;
@@ -64,11 +67,34 @@ nav a:hover {
 /* Form Elements (No form-group div needed) */
 form label {
     display: block;
-    margin-top: 16px;
+    margin-top: 30px;
     margin-bottom: 8px;
     font-weight: bold;
 }
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-top: 30px;
+    gap: 15px;
+}
 
+.form-row label {
+    width: 160px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.input-field {
+    flex: 1;
+}
+
+.input-field input {
+    width: 100%;
+}
+
+.input-field .error {
+    margin-top: 5px;
+}
 form input[type="text"],
 form input[type="password"] {
     width: 100%;
@@ -94,15 +120,17 @@ form input[type="password"]:focus {
 
 /* Remember Me Row */
 .remember-row {
-    margin-top: 16px;
+    margin-top: 20px;
     display: flex;
-    align-items: center;
+        justify-content: flex-end;
+
+    align-items:right;
     gap: 8px;
 }
 
 .remember-row label {
     display: inline;
-    margin: 0;
+    margin: 0px;
     font-weight: normal;
     font-size: 14px;
     cursor: pointer;
