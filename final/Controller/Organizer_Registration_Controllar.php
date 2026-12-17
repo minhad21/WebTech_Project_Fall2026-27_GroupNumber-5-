@@ -1,5 +1,6 @@
 
 <?php
+require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
@@ -177,7 +178,44 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $ConfirmPasswordError == ""
     )
     {
-        $Message = "Registration Validation Successful";
+        // Database Connection
+
+        $db = new Database();
+
+        // Check Existing Organizer
+
+        if($db->organizerExist($OrganizerID, $Email))
+        {
+            $Message = "Organizer ID or Email Already Exists";
+        }
+        else
+        {
+            // Insert Organizer Data
+
+            if($db->createOrganizer(
+                $OrganizationName,
+                $OwnerName,
+                $Email,
+                $Phone,
+                $OrganizerID,
+                $Password
+            ))
+            {
+                $Message = "Registration Successful";
+
+                $OrganizationName = "";
+                $OwnerName = "";
+                $Email = "";
+                $Phone = "";
+                $OrganizerID = "";
+                $Password = "";
+                $ConfirmPassword = "";
+            }
+            else
+            {
+                $Message = "Registration Failed";
+            }
+        }
     }
 }
 
