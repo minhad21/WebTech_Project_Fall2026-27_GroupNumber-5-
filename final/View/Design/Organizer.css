@@ -70,7 +70,7 @@ body {
 
 /* LOGIN AND REGISTRATION SECTION */
 .container {
-    width: 100%;
+    width: 90%;
     max-width: 500px;
     margin: 55px auto;
     padding: 40px;
@@ -141,6 +141,7 @@ form button {
     padding: 14px;
     border: none;
     border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
