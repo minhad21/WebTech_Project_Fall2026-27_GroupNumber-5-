@@ -1,15 +1,17 @@
 
 <?php
 
-// ORGANIZATION NAME VALIDATION
+session_start();
 
 function validateOrganizationName($OrganizationName)
 {
-    if ($OrganizationName == "") {
+    if($OrganizationName == "")
+    {
         return "Organization Name Is Required";
     }
 
-    if (!preg_match("/^[a-zA-Z0-9 .&'-]{2,50}$/", $OrganizationName)) {
+    if(!preg_match("/^[a-zA-Z0-9 .&'-]{2,50}$/", $OrganizationName))
+    {
         return "Organization Name Must be 2-50 characters";
     }
 
@@ -17,15 +19,15 @@ function validateOrganizationName($OrganizationName)
 }
 
 
-// OWNER NAME VALIDATION
-
 function validateOwnerName($OwnerName)
 {
-    if ($OwnerName == "") {
+    if($OwnerName == "")
+    {
         return "Owner Name Is Required";
     }
 
-    if (!preg_match("/^[a-zA-Z ]{2,50}$/", $OwnerName)) {
+    if(!preg_match("/^[a-zA-Z ]{2,50}$/", $OwnerName))
+    {
         return "Owner Name Must contain only letters";
     }
 
@@ -33,31 +35,31 @@ function validateOwnerName($OwnerName)
 }
 
 
-// EMAIL VALIDATION
-
 function validateEmail($Email)
 {
-    if ($Email == "") {
+    if($Email == "")
+    {
         return "Email Is Required";
     }
 
-    if (!filter_var($Email, FILTER_VALIDATE_EMAIL)) {
-        return "Invalid Email Address";
+    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
+    {
+        return "Enter a Valid Email Address";
     }
 
     return "";
 }
 
 
-// PHONE VALIDATION
-
 function validatePhone($Phone)
 {
-    if ($Phone == "") {
+    if($Phone == "")
+    {
         return "Phone Number Is Required";
     }
 
-    if (!preg_match("/^[0-9]{11}$/", $Phone)) {
+    if(!preg_match("/^[0-9]{11}$/", $Phone))
+    {
         return "Phone Number Must be 11 digits";
     }
 
@@ -65,35 +67,36 @@ function validatePhone($Phone)
 }
 
 
-// ORGANIZER ID VALIDATION
-
 function validateOrganizerID($OrganizerID)
 {
-    if ($OrganizerID == "") {
+    if($OrganizerID == "")
+    {
         return "Organizer ID Is Required";
     }
 
-    if (!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $OrganizerID)) {
-        return "Organizer ID Must be 4-20 characters (letters, numbers, underscore)";
+    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $OrganizerID))
+    {
+        return "Organizer ID Must be 4-20 characters";
     }
 
     return "";
 }
 
 
-// PASSWORD VALIDATION
-
 function validatePassword($Password)
 {
-    if ($Password == "") {
+    if($Password == "")
+    {
         return "Password Is Required";
     }
 
-    if (strlen($Password) < 8) {
+    if(strlen($Password) < 8)
+    {
         return "Password Must be at least 8 characters";
     }
 
-    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password)) {
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
+    {
         return "Please follow the password rules";
     }
 
@@ -101,15 +104,15 @@ function validatePassword($Password)
 }
 
 
-// CONFIRM PASSWORD VALIDATION
-
 function validateConfirmPassword($Password, $ConfirmPassword)
 {
-    if ($ConfirmPassword == "") {
+    if($ConfirmPassword == "")
+    {
         return "Confirm Password Is Required";
     }
 
-    if ($Password != $ConfirmPassword) {
+    if($Password != $ConfirmPassword)
+    {
         return "Passwords Do Not Match";
     }
 
@@ -117,7 +120,7 @@ function validateConfirmPassword($Password, $ConfirmPassword)
 }
 
 
-// INITIAL VALUES
+// Initialize Variables
 
 $OrganizationName = "";
 $OwnerName = "";
@@ -135,11 +138,13 @@ $OrganizerIDError = "";
 $PasswordError = "";
 $ConfirmPasswordError = "";
 
+$Message = "";
 
-// CHECK FORM SUBMISSION
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
+// Check Form Submission
 
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+{
     $OrganizationName = trim($_POST["organizationName"] ?? "");
     $OwnerName = trim($_POST["ownerName"] ?? "");
     $Email = trim($_POST["email"] ?? "");
@@ -149,7 +154,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $ConfirmPassword = $_POST["confirmPassword"] ?? "";
 
 
-    // VALIDATION
+    // Validation
 
     $OrganizationNameError = validateOrganizationName($OrganizationName);
     $OwnerNameError = validateOwnerName($OwnerName);
@@ -160,9 +165,9 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
     $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
 
 
-    // CHECK VALIDATION
+    // Check Validation
 
-    if (
+    if(
         $OrganizationNameError == "" &&
         $OwnerNameError == "" &&
         $EmailError == "" &&
@@ -170,12 +175,10 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
         $OrganizerIDError == "" &&
         $PasswordError == "" &&
         $ConfirmPasswordError == ""
-    ) {
-
-        // Validation Successful
-
+    )
+    {
+        $Message = "Registration Validation Successful";
     }
-
 }
 
 ?>
