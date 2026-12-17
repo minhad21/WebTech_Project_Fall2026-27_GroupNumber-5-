@@ -1,0 +1,222 @@
+
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+
+/* COLOR PALETTE */
+:root {
+    --primary: #252525;
+    --secondary: #C6A77B;
+    --background: #F7F5F0;
+    --white: #FFFFFF;
+    --text: #333333;
+    --gray: #777777;
+    --error: #D93025;
+}
+
+
+/* GENERAL STYLE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    background: var(--primary);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: 2px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: var(--secondary);
+}
+
+
+/* LOGIN AND REGISTRATION SECTION */
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 55px auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+form input {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+form input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 5px rgba(198, 167, 123, 0.3);
+}
+
+
+/* ERROR MESSAGE */
+.error-message {
+    color: var(--error);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+
+/* SUBMIT BUTTON */
+form button {
+    background: var(--primary);
+    color: var(--white);
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+
+/* REGISTRATION LINK */
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.register-link a {
+    color: var(--secondary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* FOOTER */
+footer {
+    margin-top: auto;
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--secondary);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #CCCCCC;
+    margin: 5px 0;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 25px;
+        margin: 35px auto;
+    }
+
+    .container h2 {
+        font-size: 25px;
+    }
+
+    .navbar ul {
+        gap: 20px;
+    }
+
+}
