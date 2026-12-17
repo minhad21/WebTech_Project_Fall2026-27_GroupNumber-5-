@@ -42,17 +42,11 @@ class Database{
     {
         $sql = "SELECT id FROM staff_users
                 WHERE Username = ? OR Email = ?";
-
         $stmt = $this->conn->prepare($sql);
-
         $stmt->bind_param("ss", $username, $email);
-
         $stmt->execute();
-
         $stmt->store_result();
-
-        $exist = $stmt->num_rows > 0;
-
+        $exist = $stmt->num_rows > 0
         $stmt->close();
 
         return $exist;
@@ -62,27 +56,13 @@ class Database{
     public function creatStaff($name, $age, $email, $gender, $phone, $country, $username, $password)
     {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
         $sql = "INSERT INTO staff_users
                 (Full_Name, Age, Email, Gender, Phone_Number, Country, Username, Password)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
-
-        $stmt->bind_param(
-            "ssssssss",
-            $name,
-            $age,
-            $email,
-            $gender,
-            $phone,
-            $country,
-            $username,
-            $hashedPassword
-        );
-
+        $stmt->bind_param( "ssssssss", $name, $age, $email, $gender, $phone, $country, $username, $hashedPassword);
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -96,17 +76,11 @@ class Database{
                 WHERE Username = ? OR Email = ?";
 
         $stmt = $this->conn->prepare($sql);
-
         $stmt->bind_param("ss", $UserName, $UserName);
-
         $stmt->execute();
-
         $result = $stmt->get_result();
-
         $user = $result->fetch_assoc();
-
         $stmt->close();
-
         if($user && password_verify($Password, $user["Password"]))
         {
             return $user;
