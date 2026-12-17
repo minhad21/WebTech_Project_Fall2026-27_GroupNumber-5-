@@ -38,7 +38,7 @@ class Database{
 
     // Staff User Functions
 
-    public function userExist($username, $email)
+    public function staffExist($username, $email)
     {
         $sql = "SELECT id FROM staff_users
                 WHERE Username = ? OR Email = ?";
@@ -59,7 +59,7 @@ class Database{
     }
 
 
-    public function createuser($name, $age, $email, $gender, $phone, $country, $username, $password)
+    public function creatStaff($name, $age, $email, $gender, $phone, $country, $username, $password)
     {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
@@ -89,7 +89,7 @@ class Database{
     }
 
 
-    public function loginUser($UserName, $Password)
+    public function loginStaff($UserName, $Password)
     {
         $sql = "SELECT id, Full_Name, Username, Password
                 FROM staff_users
