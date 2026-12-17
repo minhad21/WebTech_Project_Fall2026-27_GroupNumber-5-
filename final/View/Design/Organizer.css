@@ -1,9 +1,11 @@
 
-/* GOOGLE FONT */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+/* GOOGLE FONTS */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
 
 
 /* COLOR PALETTE */
+
 :root {
     --primary: #252525;
     --secondary: #C6A77B;
@@ -16,6 +18,7 @@
 
 
 /* GENERAL STYLE */
+
 * {
     margin: 0;
     padding: 0;
@@ -24,18 +27,15 @@
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: var(--background);
+    background-color: var(--background);
     color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
 }
 
 
 /* NAVBAR */
+
 .navbar {
-    width: 100%;
-    background: var(--primary);
+    background-color: var(--primary);
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
@@ -47,41 +47,41 @@ body {
     font-size: 28px;
     font-weight: 700;
     color: var(--secondary);
-    letter-spacing: 2px;
 }
 
-.navbar ul {
+.navbar nav ul {
     list-style: none;
     display: flex;
     gap: 30px;
 }
 
-.navbar ul li a {
+.navbar nav ul li a {
     text-decoration: none;
     color: var(--white);
-    font-size: 15px;
+    font-size: 14px;
     transition: 0.3s;
 }
 
-.navbar ul li a:hover {
+.navbar nav ul li a:hover {
     color: var(--secondary);
 }
 
 
-/* LOGIN AND REGISTRATION SECTION */
+/* FORM CONTAINER */
+
 .container {
     width: 90%;
     max-width: 500px;
     margin: 55px auto;
     padding: 40px;
-    background: var(--white);
+    background-color: var(--white);
     border-radius: 12px;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
 }
 
 .container h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 30px;
+    font-size: 28px;
     text-align: center;
     color: var(--primary);
     margin-bottom: 10px;
@@ -90,82 +90,122 @@ body {
 .subtitle {
     text-align: center;
     color: var(--gray);
-    margin-bottom: 30px;
     font-size: 14px;
+    margin-bottom: 30px;
 }
 
 
-/* FORM */
-form {
-    display: flex;
-    flex-direction: column;
-}
+/* FORM LABELS */
 
 form label {
+    display: block;
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 8px;
-    color: var(--primary);
+    color: var(--text);
 }
+
+
+/* FORM INPUTS */
 
 form input {
     width: 100%;
-    padding: 13px 15px;
+    padding: 12px 14px;
     margin-bottom: 8px;
     border: 1px solid #DDDDDD;
     border-radius: 6px;
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     outline: none;
-    transition: 0.3s;
 }
 
 form input:focus {
     border-color: var(--secondary);
-    box-shadow: 0 0 5px rgba(198, 167, 123, 0.3);
 }
 
 
 /* ERROR MESSAGE */
+
 .error-message {
+    display: block;
     color: var(--error);
     font-size: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+}
+
+
+/* REMEMBER ME */
+
+.remember-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 0 15px;
+}
+
+.remember-box input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.remember-box label {
+    margin: 0;
+    font-size: 13px;
+    color: var(--gray);
+    cursor: pointer;
 }
 
 
 /* SUBMIT BUTTON */
-form button {
-    background: var(--primary);
+
+form button,
+form button#submit {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--primary) !important;
     color: var(--white);
-    padding: 14px;
     border: none;
     border-radius: 6px;
     font-family: 'DM Sans', sans-serif;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 10px;
     transition: 0.3s;
 }
 
-form button:hover {
-    background: var(--secondary);
+form button:hover,
+form button#submit:hover {
+    background-color: var(--secondary) !important;
     color: var(--primary);
 }
 
 
-/* REGISTRATION LINK */
+/* SUCCESS MESSAGE */
+
+.success-message {
+    text-align: center;
+    color: green;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+
+/* REGISTER LINK */
+
 .register-link {
     text-align: center;
-    margin-top: 25px;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--gray);
+    margin-top: 20px;
 }
 
 .register-link a {
     color: var(--secondary);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -175,30 +215,32 @@ form button:hover {
 
 
 /* FOOTER */
+
 footer {
-    margin-top: auto;
-    background: var(--primary);
+    background-color: var(--primary);
     color: var(--white);
     text-align: center;
-    padding: 25px 15px;
+    padding: 30px 15px;
+    margin-top: 50px;
 }
 
 footer h3 {
     font-family: 'Playfair Display', serif;
     color: var(--secondary);
-    font-size: 22px;
+    font-size: 24px;
     margin-bottom: 8px;
 }
 
 footer p {
-    font-size: 13px;
+    font-size: 12px;
     color: #CCCCCC;
-    margin: 5px 0;
+    margin-top: 5px;
 }
 
 
 /* RESPONSIVE DESIGN */
-@media (max-width: 600px) {
+
+@media screen and (max-width: 600px) {
 
     .navbar {
         padding: 18px 5%;
@@ -206,18 +248,16 @@ footer p {
         gap: 15px;
     }
 
+    .navbar nav ul {
+        gap: 20px;
+    }
+
     .container {
-        width: 90%;
         padding: 25px;
         margin: 35px auto;
     }
 
     .container h2 {
-        font-size: 25px;
+        font-size: 24px;
     }
-
-    .navbar ul {
-        gap: 20px;
-    }
-
 }
