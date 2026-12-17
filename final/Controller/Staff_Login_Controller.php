@@ -65,7 +65,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         if($UserNameError == "" && $PasswordError == "")
             {
                 $db = new Database();
-                $User = $db->loginUser($UserName, $Password);
+                $User = $db->loginStaff($UserName, $Password);
             
                 if($User)
                 {

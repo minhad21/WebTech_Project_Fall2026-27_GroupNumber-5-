@@ -159,11 +159,11 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                // header("Location: Login.php");
                  //exit();
                 $db = new Database();
-                if($db->userExist($UserName, $Email))
+                if($db->staffExist($UserName, $Email))
                     {
                         $UserNameError = "UserName Already Exist";
                     }
-                else if($db->createuser($Name, $Age, $Email, $Gender, $Phone, $Country, $UserName, $Password))
+                else if($db->creatStaff($Name, $Age, $Email, $Gender, $Phone, $Country, $UserName, $Password))
                     {
                           header("Location: StaffLogin.php");
                           exit();
