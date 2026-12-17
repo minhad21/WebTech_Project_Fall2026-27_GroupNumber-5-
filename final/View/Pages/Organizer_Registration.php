@@ -47,7 +47,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
                 value="<?php echo htmlspecialchars($OrganizationName); ?>">
 
             <span class="error-message">
-                <?php echo $OrganizationNameError; ?>
+                <?php echo htmlspecialchars($OrganizationNameError); ?>
             </span>
 
 
@@ -57,7 +57,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
                 value="<?php echo htmlspecialchars($OwnerName); ?>">
 
             <span class="error-message">
-                <?php echo $OwnerNameError; ?>
+                <?php echo htmlspecialchars($OwnerNameError); ?>
             </span>
 
 
@@ -67,7 +67,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
                 value="<?php echo htmlspecialchars($Email); ?>">
 
             <span class="error-message">
-                <?php echo $EmailError; ?>
+                <?php echo htmlspecialchars($EmailError); ?>
             </span>
 
 
@@ -77,7 +77,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
                 value="<?php echo htmlspecialchars($Phone); ?>">
 
             <span class="error-message">
-                <?php echo $PhoneError; ?>
+                <?php echo htmlspecialchars($PhoneError); ?>
             </span>
 
 
@@ -87,7 +87,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
                 value="<?php echo htmlspecialchars($OrganizerID); ?>">
 
             <span class="error-message">
-                <?php echo $OrganizerIDError; ?>
+                <?php echo htmlspecialchars($OrganizerIDError); ?>
             </span>
 
 
@@ -96,7 +96,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
             <input type="password" id="password" name="password">
 
             <span class="error-message">
-                <?php echo $PasswordError; ?>
+                <?php echo htmlspecialchars($PasswordError); ?>
             </span>
 
 
@@ -105,13 +105,19 @@ include "../../Controller/Organizer_Registration_Controllar.php";
             <input type="password" id="confirmPassword" name="confirmPassword">
 
             <span class="error-message">
-                <?php echo $ConfirmPasswordError; ?>
+                <?php echo htmlspecialchars($ConfirmPasswordError); ?>
             </span>
 
 
             <button type="submit" id="submit">Register</button>
 
         </form>
+
+
+        <p class="success-message">
+            <?php echo htmlspecialchars($Message); ?>
+        </p>
+
 
         <p class="register-link">
             Already have an account?
