@@ -1,13 +1,17 @@
 
-<?php 
+<?php
+
+session_start();
 
 function validateUserName($UserName)
 {
-    if ($UserName == "") {
+    if($UserName == "")
+    {
         return "Username Is Required";
     }
 
-    if (!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName)) {
+    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName))
+    {
         return "Username Must be 4-20 characters (letters, numbers, underscore)";
     }
 
@@ -17,16 +21,19 @@ function validateUserName($UserName)
 
 function validatePassword($Password)
 {
-    if ($Password == "") {
+    if($Password == "")
+    {
         return "Password Is Required";
     }
 
-    if (strlen($Password) < 8) {
+    if(strlen($Password) < 8)
+    {
         return "Password Must be at least 8 characters";
     }
 
-    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password)) {
-        return "Please follow the rules";
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
+    {
+        return "Please follow the password rules";
     }
 
     return "";
@@ -35,22 +42,63 @@ function validatePassword($Password)
 
 $UserName = "";
 $Password = "";
-
 $UserNameError = "";
 $PasswordError = "";
+$Message = "";
+$Remember = false;
 
 
-if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+// Check Remember Me Cookie
+if(isset($_COOKIE["remember_user"]))
+{
+    $UserName = $_COOKIE["remember_user"];
+    $Remember = true;
+}
+
+
+// Check Form Submission
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
     $UserName = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
+    $Remember = isset($_POST["remember"]);
 
     $UserNameError = validateUserName($UserName);
     $PasswordError = validatePassword($Password);
 
-    if ($UserNameError == "" && $PasswordError == "")
-    {
 
+    // Check Validation
+    if($UserNameError == "" && $PasswordError == "")
+    {
+        // Create Session
+        session_regenerate_id(true);
+
+        $_SESSION["logged_in"] = true;
+        $_SESSION["username"] = $UserName;
+
+        $Message = "Login Successful";
+
+
+        // Remember Me Cookie
+        if($Remember)
+        {
+            setcookie("remember_user", $UserName, [
+                "expires" => time() + (86400 * 30),
+                "path" => "/",
+                "secure" => isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
+                "httponly" => true,
+                "samesite" => "Lax"
+            ]);
+        }
+        else
+        {
+            setcookie("remember_user", "", [
+                "expires" => time() - 3600,
+                "path" => "/",
+                "httponly" => true,
+                "samesite" => "Lax"
+            ]);
+        }
     }
 }
 
