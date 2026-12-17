@@ -7,106 +7,89 @@ include "../../Controller/Organizer_Login_Controller.php";
 <html lang="en-US">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Eventora - Organizer Login</title>
 
     <link rel="stylesheet" href="../Design/Organizer.css">
-
 </head>
 
 <body>
 
     <!-- NAVBAR -->
-
     <header class="navbar">
 
         <div class="logo">EVENTORA.</div>
 
         <nav>
-
             <ul>
-
                 <li><a href="Organizer_Login.php">Login</a></li>
-
-                <li><a href="Registration.php">Create Account</a></li>
-
+                <li><a href="Organizer_Registration.php">Create Account</a></li>
             </ul>
-
         </nav>
 
     </header>
 
 
     <!-- LOGIN SECTION -->
-
-    <section id="login" class="page container active">
+    <section class="container">
 
         <h2>Organizer Login</h2>
 
         <p class="subtitle">Login to your organizer account</p>
 
-
-        <form id="loginForm" method="post" action="">
-
-            <!-- ORGANIZER ID -->
+        <form method="post" action="">
 
             <label for="username">Organizer ID</label>
 
-            <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="Enter your Organizer ID"
-                value="<?php echo htmlspecialchars($UserName); ?>"
-            >
+            <input type="text" id="username" name="username"
+                value="<?php echo htmlspecialchars($UserName); ?>">
 
             <span class="error-message">
-                <?php echo htmlspecialchars($UserNameError); ?>
+                <?php echo $UserNameError; ?>
             </span>
 
-
-            <!-- PASSWORD -->
 
             <label for="password">Password</label>
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-            >
+            <input type="password" id="password" name="password">
 
             <span class="error-message">
-                <?php echo htmlspecialchars($PasswordError); ?>
+                <?php echo $PasswordError; ?>
             </span>
 
 
-            <!-- SUBMIT BUTTON -->
+            <!-- REMEMBER ME -->
+            <div class="remember-box">
+
+                <input type="checkbox" name="remember" id="remember"
+                    <?php if($Remember) echo "checked"; ?>>
+
+                <label for="remember">Remember Me</label>
+
+            </div>
+
 
             <button type="submit" id="submit">Login</button>
 
         </form>
 
 
-        <!-- REGISTRATION LINK -->
+        <p class="success-message">
+            <?php echo htmlspecialchars($Message); ?>
+        </p>
+
 
         <p class="register-link">
-
             Don't have an account?
-
-            <a href="Registration.php">Create Account</a>
-
+            <a href="Organizer_Registration.php">Create Account</a>
         </p>
 
     </section>
 
 
     <!-- FOOTER -->
-
     <footer>
 
         <h3>EVENTORA.</h3>
@@ -116,7 +99,6 @@ include "../../Controller/Organizer_Login_Controller.php";
         <p>&copy; 2026 Eventora. All Rights Reserved.</p>
 
     </footer>
-
 
 </body>
 
