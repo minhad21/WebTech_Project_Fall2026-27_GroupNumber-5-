@@ -22,6 +22,7 @@ require_once __DIR__ . "/../../Controller/staff_dashboard_controller.php";
         <a href="ticket.php">Ticket Verification</a>
         <a href="attendees.php">Attendee List</a>
         <a href="profile.php">My Profile</a>
+         <a href="index.php">Home</a>
     </div>
 
     <div class="welcome">
