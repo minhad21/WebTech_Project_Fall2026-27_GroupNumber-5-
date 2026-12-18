@@ -1,4 +1,3 @@
-
 <?php
 
 class Database{
@@ -83,7 +82,82 @@ class Database{
 
         return null;
     }
+     
+    
+    public function getStaffByUsername($username)
+{
+    $sql = "SELECT id, Full_Name, Email, Username
+            FROM staff_users
+            WHERE Username = ? OR Email = ?";
 
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("ss", $username, $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $staff = $result->fetch_assoc();
+    $stmt->close();
+    return $staff;
+}
+
+
+    // Ticket Functions (used by the Staff Dashboard)
+
+    // Total / checked-in / pending ticket counts for the dashboard
+    public function getTicketStats()
+    {
+
+        $sql = "SELECT COUNT(*) AS TotalTickets,
+                       COALESCE(SUM(Check_In_Status = 'Checked In'), 0) AS CheckedIn,
+                       COALESCE(SUM(Check_In_Status = 'Pending'), 0) AS Pending
+                FROM bookings";
+
+        $result = $this->conn->query($sql);
+        $row = $result ? $result->fetch_assoc() : null;
+
+        return [
+            "TotalTickets" => (int)($row["TotalTickets"] ?? 0),
+            "CheckedIn"    => (int)($row["CheckedIn"] ?? 0),
+            "Pending"      => (int)($row["Pending"] ?? 0)
+        ];
+    }
+
+
+    // Find one ticket by its booking reference (returns null if not found)
+    public function findTicketByReference($bookingRef)
+    {
+
+        $sql = "SELECT Booking_Reference, Attendee_Name, Event_Name,
+                       Ticket_Quantity, Check_In_Status
+                FROM bookings
+                WHERE Booking_Reference = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $bookingRef);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $ticket = $result->fetch_assoc();
+        $stmt->close();
+
+        return $ticket;
+    }
+
+
+    // Mark a pending ticket as checked in (true only if a row was changed)
+    public function checkInTicket($bookingRef)
+    {
+
+        $sql = "UPDATE bookings
+                SET Check_In_Status = 'Checked In'
+                WHERE Booking_Reference = ? AND Check_In_Status = 'Pending'";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $bookingRef);
+        $success = $stmt->execute() && $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $success;
+    }
 
     // Organizer Functions
 

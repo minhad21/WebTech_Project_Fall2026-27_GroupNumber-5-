@@ -20,7 +20,7 @@ include "../../Controller/Staff_Registration_Controller.php";
         <form method="post" action="">
 
             <fieldset>
-                <legend>Staff's Personal Information</legend>
+                <legend>Staff's Information</legend>
                 <table>
                     <tr>
                         <td>

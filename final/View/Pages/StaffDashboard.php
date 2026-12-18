@@ -10,7 +10,6 @@ require_once __DIR__ . "/../../Controller/staff_dashboard_controller.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eventora - Staff Dashboard</title>
     <link rel="stylesheet" href="../Design/Staff_Dashboard.css">
-    <script src="../JavaScript/staff_dashboard.js" defer></script>
 </head>
 
 <body class="staff">

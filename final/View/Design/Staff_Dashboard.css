@@ -8,6 +8,10 @@
     font-family: Georgia, serif;
     background-color: #f5f0eb;
     color: #333333;
+    width: 80%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
 }
 
 

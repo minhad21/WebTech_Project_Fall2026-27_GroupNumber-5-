@@ -63,32 +63,30 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $PasswordError = validatePassword($Password);
 
         if($UserNameError == "" && $PasswordError == "")
+        {
+             $db = new Database();
+             $User = $db->loginStaff($UserName, $Password);
+        
+            if($User)
             {
-                $db = new Database();
-                $User = $db->loginStaff($UserName, $Password);
-            
-                if($User)
-                {
-                //header("Location: Dashboard.php");
-                //exit();
-
                 session_regenerate_id(true);
                 $_SESSION["logged_in"] = true;
                 $_SESSION["username"] = $UserName;
 
-                $Message = "Logged In Successfully!";
-
                 if($Remember)
-                    {
-                        setcookie("remember_user", $UserName, time() + 86400, "/");
-                    }
-                else{
-                    setcookie("remember_user", "", time() - 86400, "/");
+                {
+                  setcookie("remember_user", $UserName, time() + 86400, "/");
                 }
+                else{
+                  setcookie("remember_user", "", time() - 86400, "/");
+                }
+                header("Location: StaffDashboard.php");
+                exit();
             }
             else{
-                $Message = "Invalid Username or Password";
-            }
+                 $Message = "Invalid Username or Password";
+            } 
         }
     }
+    
 ?>
