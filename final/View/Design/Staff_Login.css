@@ -213,3 +213,30 @@ form input[type="password"]:focus {
 .home-btn:hover {
     background-color: #4b0000;
 }
+
+.forgot-link {
+    text-align: right;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.forgot-link a {
+    color: #800000;
+    text-decoration: none;
+}
+
+.forgot-link a:hover {
+    text-decoration: underline;
+}
+
+/* Success message (forgot / reset password pages) */
+.message.success {
+    color: #1b6e2d;
+}
+
+.info-text {
+    text-align: center;
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
