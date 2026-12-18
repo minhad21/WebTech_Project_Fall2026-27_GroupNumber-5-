@@ -1,0 +1,88 @@
+/* Staff profile page (used together with Staff_Dashboard.css) */
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.field label.inline {
+    display: inline;
+    font-weight: normal;
+    margin: 0 15px 0 4px;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="password"],
+.field select {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px;
+    border: 1px solid #c9aaaa;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: #800000;
+}
+
+.radios {
+    display: flex;
+    align-items: center;
+}
+
+.error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.notice {
+    width: 85%;
+    margin: 15px auto;
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.notice.success {
+    background-color: #e6f4ea;
+    color: #1b6e2d;
+    border: 1px solid #a8d5b3;
+}
+
+.notice.error {
+    background-color: #fdeaea;
+    color: #a40000;
+    border: 1px solid #e0a8a8;
+    margin-top: 15px;
+}
+
+fieldset.danger {
+    border-color: #a40000;
+}
+
+fieldset.danger legend {
+    color: #a40000;
+}
+
+fieldset.danger p {
+    margin-bottom: 15px;
+}
+
+.danger-btn {
+    background-color: #a40000;
+}
+
+.danger-btn:hover {
+    background-color: #5c0000;
+}

@@ -137,7 +137,7 @@ class Database{
     }
 
 
-    /*public function updateStaffProfile($id, $name, $age, $email, $gender, $phone, $country, $username)
+    public function updateStaffProfile($id, $name, $age, $email, $gender, $phone, $country, $username)
     {
         $sql = "UPDATE staff_users
                 SET Full_Name = ?, Age = ?, Email = ?, Gender = ?,
@@ -150,7 +150,7 @@ class Database{
         $stmt->close();
 
         return $success;
-    }*/
+    }
 
 
     // Checks a plain password against the stored hash of staff member $id
@@ -184,7 +184,7 @@ class Database{
     }
 
 
-    /*public function deleteStaff($id)
+    public function deleteStaff($id)
     {
         $sql = "DELETE FROM staff_users WHERE id = ?";
 
@@ -194,7 +194,7 @@ class Database{
         $stmt->close();
 
         return $success;
-    }*/
+    }
 
 
     // Forgot password: find the staff member whose username/email AND phone
