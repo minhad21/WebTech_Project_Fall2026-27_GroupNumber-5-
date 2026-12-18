@@ -100,6 +100,132 @@ class Database{
 }
 
 
+    // Staff Profile / Password Reset Functions
+
+    // Full profile of one staff member (password hash is NOT returned)
+    public function getStaffById($id)
+    {
+        $sql = "SELECT id, Full_Name, Age, Email, Gender, Phone_Number, Country, Username
+                FROM staff_users
+                WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $staff = $result->fetch_assoc();
+        $stmt->close();
+
+        return $staff;
+    }
+
+
+    // True if another staff member (not $id) already uses this username or email
+    public function staffExistExcept($id, $username, $email)
+    {
+        $sql = "SELECT id FROM staff_users
+                WHERE (Username = ? OR Email = ?) AND id <> ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssi", $username, $email, $id);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows > 0;
+        $stmt->close();
+
+        return $exist;
+    }
+
+
+    /*public function updateStaffProfile($id, $name, $age, $email, $gender, $phone, $country, $username)
+    {
+        $sql = "UPDATE staff_users
+                SET Full_Name = ?, Age = ?, Email = ?, Gender = ?,
+                    Phone_Number = ?, Country = ?, Username = ?
+                WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssssssi", $name, $age, $email, $gender, $phone, $country, $username, $id);
+        $success = $stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }*/
+
+
+    // Checks a plain password against the stored hash of staff member $id
+    public function verifyStaffPassword($id, $password)
+    {
+        $sql = "SELECT Password FROM staff_users WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        $stmt->close();
+
+        return $row && password_verify($password, $row["Password"]);
+    }
+
+
+    public function updateStaffPassword($id, $newPassword)
+    {
+        $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+
+        $sql = "UPDATE staff_users SET Password = ? WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("si", $hashedPassword, $id);
+        $success = $stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    /*public function deleteStaff($id)
+    {
+        $sql = "DELETE FROM staff_users WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $success = $stmt->execute() && $stmt->affected_rows > 0;
+        $stmt->close();
+
+        return $success;
+    }*/
+
+
+    // Forgot password: find the staff member whose username/email AND phone
+    // number both match. Returns the staff id, or null if nothing matches.
+    public function findStaffForReset($usernameOrEmail, $phone)
+    {
+        $sql = "SELECT id, Phone_Number
+                FROM staff_users
+                WHERE Username = ? OR Email = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $usernameOrEmail, $usernameOrEmail);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        $stmt->close();
+
+        if(!$row)
+        {
+            return null;
+        }
+
+        // Compare the last 10 digits so 017..., 8801... and +8801... all match
+        $stored = substr(preg_replace("/\D/", "", $row["Phone_Number"]), -10);
+        $given  = substr(preg_replace("/\D/", "", $phone), -10);
+
+        return ($stored !== "" && hash_equals($stored, $given)) ? (int)$row["id"] : null;
+    }
+
+
     // Ticket Functions (used by the Staff Dashboard)
 
     // Total / checked-in / pending ticket counts for the dashboard
