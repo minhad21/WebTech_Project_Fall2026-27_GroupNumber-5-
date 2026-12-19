@@ -25,10 +25,6 @@ require_once __DIR__ . "/../../Controller/Organizer_Event_Controller.php";
             Provide your event details
         </p>
 
-        <p>
-            <?php echo $Message; ?>
-        </p>
-
         <form method="POST" action="">
 
             <label>Event Name</label>
@@ -103,6 +99,10 @@ require_once __DIR__ . "/../../Controller/Organizer_Event_Controller.php";
             <button type="submit">Submit Event</button>
 
         </form>
+
+        <p>
+            <?php echo $Message; ?>
+        </p>
 
     </div>
 
