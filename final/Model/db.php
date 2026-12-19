@@ -381,7 +381,7 @@ class Database{
 
     public function createEvent($OrganizerID, $EventName, $EventType, $EventDate, $EventTime, $EventVenue, $NumberOfGuests, $EventDescription)
     {
-        $sql = "INSERT INTO Event
+        $sql = "INSERT INTO event
                 (organizer_id, event_name, event_type, event_date, event_time, event_venue, number_of_guests, event_description)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -404,6 +404,31 @@ class Database{
         $stmt->close();
 
         return $success;
+    }
+
+
+    public function getEventsByOrganizer($OrganizerID)
+    {
+        $events = array();
+
+        $sql = "SELECT * FROM event
+                WHERE organizer_id = ?
+                ORDER BY id DESC";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $OrganizerID);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        while($row = $result->fetch_assoc())
+        {
+            $events[] = $row;
+        }
+
+        $stmt->close();
+
+        return $events;
     }
 
 }

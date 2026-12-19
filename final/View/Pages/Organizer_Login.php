@@ -17,21 +17,6 @@ include "../../Controller/Organizer_Login_Controller.php";
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-
-        <div class="logo">EVENTORA.</div>
-
-        <nav>
-            <ul>
-                <li><a href="Organizer_Login.php">Login</a></li>
-                <li><a href="Organizer_Registration.php">Create Account</a></li>
-            </ul>
-        </nav>
-
-    </header>
-
-
     <!-- LOGIN SECTION -->
     <section class="container">
 

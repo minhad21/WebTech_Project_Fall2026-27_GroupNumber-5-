@@ -214,6 +214,70 @@ form button#submit:hover {
 }
 
 
+/* MY EVENTS PAGE */
+
+.events-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+.events-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.event-card {
+    background-color: var(--white);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid #E5DED3;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.event-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.event-card p {
+    font-size: 15px;
+    margin: 10px 0;
+    color: var(--gray);
+    line-height: 1.5;
+}
+
+.event-card strong {
+    color: var(--text);
+}
+
+
+/* CREATE EVENT LINK */
+
+.create-event-link {
+    display: inline-block;
+    background-color: var(--secondary);
+    color: var(--primary);
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.create-event-link:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+
 /* FOOTER */
 
 footer {
@@ -260,4 +324,14 @@ footer p {
     .container h2 {
         font-size: 24px;
     }
+
+    .events-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .event-card {
+        padding: 18px;
+    }
+
 }

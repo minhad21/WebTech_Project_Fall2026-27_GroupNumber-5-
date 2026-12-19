@@ -17,12 +17,39 @@ require_once __DIR__ . "/../../Controller/Organizer_Event_Controller.php";
 
 <body>
 
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">Eventora</div>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="Organizer_MyEvent.php">My Events</a>
+                </li>
+
+                <li>
+                    <a href="../../Controller/Organizer_Logout_Controller.php">Log Out</a>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ORGANIZE EVENT FORM -->
+
     <div class="container">
 
         <h2>Organize an Event</h2>
 
         <p class="subtitle">
             Provide your event details
+        </p>
+
+        <p>
+            <?php echo $Message; ?>
         </p>
 
         <form method="POST" action="">
@@ -99,10 +126,6 @@ require_once __DIR__ . "/../../Controller/Organizer_Event_Controller.php";
             <button type="submit">Submit Event</button>
 
         </form>
-
-        <p>
-            <?php echo $Message; ?>
-        </p>
 
     </div>
 
