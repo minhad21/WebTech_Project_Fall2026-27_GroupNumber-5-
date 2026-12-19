@@ -1,0 +1,550 @@
+
+/* =================================
+   GOOGLE FONTS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+
+/* =================================
+   COLOR PALETTE
+================================= */
+
+:root {
+    --primary: #263B50;
+    --secondary: #78B9E8;
+    --background: #F3F8FC;
+    --white: #FFFFFF;
+    --text: #334155;
+    --gray: #64748B;
+    --border: #DFEAF3;
+    --light-blue: #E8F4FC;
+}
+
+
+/* =================================
+   GENERAL STYLE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    background-color: var(--white);
+    color: var(--text);
+
+    padding: 35px 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right: 1px solid var(--border);
+
+    z-index: 100;
+}
+
+
+/* LOGO */
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+
+    color: #4A9BCF;
+
+    padding: 0 12px;
+    margin-bottom: 65px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+
+/* =================================
+   SIDEBAR MENU
+================================= */
+
+.menu-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    color: #94A3B8;
+
+    padding: 0 12px;
+    margin-bottom: 18px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px 15px;
+
+    border-radius: 8px;
+
+    color: var(--gray);
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background-color: var(--light-blue);
+    color: #398BC4;
+}
+
+.menu-icon {
+    font-size: 19px;
+}
+
+
+/* =================================
+   SIDEBAR FOOTER
+================================= */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+    font-size: 13px;
+    color: #4A9BCF;
+    margin-bottom: 8px;
+}
+
+.sidebar-footer span {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.main-content {
+    margin-left: 255px;
+
+    min-height: 100vh;
+
+    padding: 0 45px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =================================
+   TOP HEADER
+================================= */
+
+.top-header {
+    min-height: 95px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.top-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+
+    color: var(--primary);
+
+    margin-bottom: 5px;
+}
+
+.top-header p {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.header-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #4A9BCF;
+}
+
+
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome-section {
+    margin-top: 40px;
+
+    padding: 40px;
+
+    background: linear-gradient(
+        120deg,
+        #D9EEFC,
+        #B8DDF5
+    );
+
+    border-radius: 12px;
+
+    color: var(--primary);
+}
+
+.welcome-label {
+    display: inline-block;
+
+    color: #398BC4;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.welcome-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+
+    color: #263B50;
+
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #526A80;
+
+    max-width: 650px;
+}
+
+
+/* =================================
+   ACCESS SECTION
+================================= */
+
+.access-section {
+    margin-top: 45px;
+    margin-bottom: 40px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+
+    color: var(--primary);
+
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+
+/* =================================
+   USER GRID
+================================= */
+
+.user-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* =================================
+   USER CARDS
+================================= */
+
+.user-card {
+    min-height: 165px;
+
+    padding: 28px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    position: relative;
+
+    text-decoration: none;
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--secondary);
+
+    box-shadow: 0 9px 25px rgba(76, 153, 204, 0.12);
+}
+
+.user-card:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+
+/* =================================
+   CARD ICON
+================================= */
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+
+    min-width: 55px;
+
+    background-color: var(--light-blue);
+
+    color: #398BC4;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+}
+
+
+/* =================================
+   CARD CONTENT
+================================= */
+
+.card-content h3 {
+    font-size: 19px;
+    font-weight: 700;
+
+    color: var(--primary);
+
+    margin-bottom: 9px;
+}
+
+.card-content p {
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--gray);
+}
+
+
+/* =================================
+   CARD ARROW
+================================= */
+
+.card-arrow {
+    position: absolute;
+
+    right: 22px;
+    top: 22px;
+
+    font-size: 20px;
+
+    color: #4A9BCF;
+
+    transition: 0.3s;
+}
+
+.user-card:hover .card-arrow {
+    transform: translate(3px, -3px);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.main-footer {
+    margin-top: auto;
+
+    padding: 22px 0;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.main-footer p {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 900px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        padding: 0 25px;
+    }
+
+    .user-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+
+        position: relative;
+
+        padding: 18px 20px;
+    }
+
+    .logo {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-title {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .menu-item {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 18px;
+    }
+
+    .top-header {
+        min-height: 80px;
+    }
+
+    .top-header h2 {
+        font-size: 19px;
+    }
+
+    .header-brand {
+        display: none;
+    }
+
+    .welcome-section {
+        margin-top: 25px;
+        padding: 28px 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .access-section {
+        margin-top: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .user-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .user-card {
+        min-height: 135px;
+        padding: 20px;
+    }
+
+    .card-content h3 {
+        font-size: 17px;
+    }
+
+}
