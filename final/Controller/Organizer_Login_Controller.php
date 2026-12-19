@@ -86,8 +86,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $_SESSION["organizer_id"] = $user["id"];
             $_SESSION["organization_name"] = $user["organization_name"];
 
-            $Message = "Login Successful";
-
 
             // Remember Me Cookie
             if($Remember)
@@ -109,6 +107,10 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     "samesite" => "Lax"
                 ]);
             }
+
+            // Redirect to Organizer Event Page
+            header("Location: Organizer_OrganizeEvent.php");
+            exit();
         }
         else
         {
