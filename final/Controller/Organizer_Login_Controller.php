@@ -1,6 +1,8 @@
 
 <?php
 
+require_once __DIR__ . "/../Model/db.php";
+
 session_start();
 
 function validateUserName($UserName)
@@ -70,34 +72,47 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     // Check Validation
     if($UserNameError == "" && $PasswordError == "")
     {
-        // Create Session
-        session_regenerate_id(true);
+        $db = new Database();
 
-        $_SESSION["logged_in"] = true;
-        $_SESSION["username"] = $UserName;
+        $user = $db->loginOrganizer($UserName, $Password);
 
-        $Message = "Login Successful";
-
-
-        // Remember Me Cookie
-        if($Remember)
+        if($user)
         {
-            setcookie("remember_user", $UserName, [
-                "expires" => time() + (86400 * 30),
-                "path" => "/",
-                "secure" => isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
-                "httponly" => true,
-                "samesite" => "Lax"
-            ]);
+            // Create Session
+            session_regenerate_id(true);
+
+            $_SESSION["logged_in"] = true;
+            $_SESSION["username"] = $user["OrganizerID"];
+            $_SESSION["organizer_id"] = $user["id"];
+            $_SESSION["organization_name"] = $user["organization_name"];
+
+            $Message = "Login Successful";
+
+
+            // Remember Me Cookie
+            if($Remember)
+            {
+                setcookie("remember_user", $UserName, [
+                    "expires" => time() + (86400 * 30),
+                    "path" => "/",
+                    "secure" => isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
+                    "httponly" => true,
+                    "samesite" => "Lax"
+                ]);
+            }
+            else
+            {
+                setcookie("remember_user", "", [
+                    "expires" => time() - 3600,
+                    "path" => "/",
+                    "httponly" => true,
+                    "samesite" => "Lax"
+                ]);
+            }
         }
         else
         {
-            setcookie("remember_user", "", [
-                "expires" => time() - 3600,
-                "path" => "/",
-                "httponly" => true,
-                "samesite" => "Lax"
-            ]);
+            $Message = "Invalid Organizer ID or Password";
         }
     }
 }
