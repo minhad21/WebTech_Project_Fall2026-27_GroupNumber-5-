@@ -24,7 +24,6 @@
             EVENTORA<span>.</span>
         </div>
 
-
         <!-- SIDEBAR MENU -->
 
         <div class="sidebar-menu">
@@ -36,13 +35,7 @@
                 Dashboard
             </a>
 
-            <a href="#user-access" class="menu-item">
-                <span class="menu-icon">♙</span>
-                User Access
-            </a>
-
         </div>
-
 
         <!-- SIDEBAR FOOTER -->
 
@@ -60,7 +53,6 @@
     <!-- MAIN CONTENT -->
 
     <main class="main-content">
-
 
         <!-- TOP HEADER -->
 
@@ -87,7 +79,9 @@
 
             <div class="welcome-content">
 
-                <span class="welcome-label">EVENT MANAGEMENT SYSTEM</span>
+                <span class="welcome-label">
+                    EVENT MANAGEMENT SYSTEM
+                </span>
 
                 <h1>Welcome to Eventora!</h1>
 
@@ -101,10 +95,9 @@
         </section>
 
 
-        <!-- USER ACCESS SECTION -->
+        <!-- DASHBOARD ACCESS SECTION -->
 
-        <section class="access-section" id="user-access">
-
+        <section class="access-section">
 
             <!-- SECTION HEADING -->
 
@@ -178,8 +171,7 @@
 
                 <!-- STAFF CARD -->
 
-                <a href="../../Controller/Staff_Dashboard_Controller.php"
-                   class="user-card">
+                <a href="StaffLogin.php" class="user-card">
 
                     <div class="card-icon">
                         ♧

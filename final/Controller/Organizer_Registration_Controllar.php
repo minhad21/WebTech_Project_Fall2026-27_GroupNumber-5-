@@ -1,5 +1,6 @@
 
 <?php
+
 require_once __DIR__ . "/../Model/db.php";
 
 session_start();
@@ -142,7 +143,33 @@ $ConfirmPasswordError = "";
 $Message = "";
 
 
-// Check Form Submission
+// AJAX: Check Organizer ID
+
+if(isset($_POST["checkOrganizer"]))
+{
+    $OrganizerID = trim($_POST["organizerID"] ?? "");
+
+    $OrganizerIDError = validateOrganizerID($OrganizerID);
+
+    if($OrganizerIDError == "")
+    {
+        $db = new Database();
+
+        if($db->organizerExist($OrganizerID, ""))
+        {
+            $OrganizerIDError = "Organizer ID Already Exists";
+        }
+    }
+
+    echo $OrganizerIDError == ""
+        ? "<span class='success'>Organizer ID Available</span>"
+        : "<span class='error-message'>" . htmlspecialchars($OrganizerIDError) . "</span>";
+
+    exit();
+}
+
+
+// Normal Form Submission
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 {
@@ -178,8 +205,6 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $ConfirmPasswordError == ""
     )
     {
-        // Database Connection
-
         $db = new Database();
 
         // Check Existing Organizer

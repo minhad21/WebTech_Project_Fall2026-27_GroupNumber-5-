@@ -18,6 +18,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
 <body>
 
     <!-- NAVBAR -->
+
     <header class="navbar">
 
         <div class="logo">EVENTORA.</div>
@@ -33,6 +34,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
 
 
     <!-- REGISTRATION SECTION -->
+
     <section class="container">
 
         <h2>Organizer Registration</h2>
@@ -83,10 +85,13 @@ include "../../Controller/Organizer_Registration_Controllar.php";
 
             <label for="organizerID">Organizer ID</label>
 
-            <input type="text" id="organizerID" name="organizerID"
-                value="<?php echo htmlspecialchars($OrganizerID); ?>">
+            <input type="text"
+                id="organizerID"
+                name="organizerID"
+                value="<?php echo htmlspecialchars($OrganizerID); ?>"
+                oninput="checkOrganizer()">
 
-            <span class="error-message">
+            <span id="organizerResponse" class="error-message">
                 <?php echo htmlspecialchars($OrganizerIDError); ?>
             </span>
 
@@ -128,6 +133,7 @@ include "../../Controller/Organizer_Registration_Controllar.php";
 
 
     <!-- FOOTER -->
+
     <footer>
 
         <h3>EVENTORA.</h3>
@@ -137,6 +143,11 @@ include "../../Controller/Organizer_Registration_Controllar.php";
         <p>&copy; 2026 Eventora. All Rights Reserved.</p>
 
     </footer>
+
+
+    <!-- AJAX JAVASCRIPT -->
+
+    <script src="../JS/checkOrganizer.js"></script>
 
 </body>
 
