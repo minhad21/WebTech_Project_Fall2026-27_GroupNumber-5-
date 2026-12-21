@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,7 +77,7 @@
                 <p>Location: Dhaka</p>
                 <p>Ticket Price: ৳500</p>
 
-                <a href="login.html" class="btn">View Details</a>
+                <a href="customer_login.php" class="btn">View Details</a>
 
             </div>
 
@@ -89,7 +90,7 @@
                 <p>Location: Dhaka</p>
                 <p>Ticket Price: ৳800</p>
 
-                <a href="login.html" class="btn">View Details</a>
+                <a href="customer_login.php" class="btn">View Details</a>
 
             </div>
 
@@ -102,7 +103,7 @@
                 <p>Location: AIUB</p>
                 <p>Ticket Price: ৳300</p>
 
-                <a href="login.html" class="btn">View Details</a>
+                <a href="customer_login.php" class="btn">View Details</a>
 
             </div>
 
@@ -121,7 +122,7 @@
             <!-- Customer -->
             <div class="role-card">
 
-                <a href="customer_login.html">
+                <a href="customer_login.php">
                     <h3>Customer</h3>
                 </a>
 
@@ -133,7 +134,7 @@
             <!-- Organizer -->
             <div class="role-card">
 
-                <a href="organizer.html">
+                <a href="Organizer_Login.php">
                     <h3>Organizer</h3>
                 </a>
 
@@ -145,11 +146,11 @@
             <!-- Admin -->
             <div class="role-card">
 
-                <a href="admin_login.html">
-                    <h3>Admin</h3>
+                <a href="#">
+                    <h3>Admin (Not Available)</h3>
                 </a>
 
-                <p>Manage users, events and categories.</p>
+                <p>Admin login page is not included in this project yet.</p>
 
             </div>
 
