@@ -143,7 +143,7 @@ include "../../Controller/Staff_Registration_Controller.php";
                       <input type="reset" id="reset" value="Reset">
                  </div>
 
-                 <a href="index.php" class="home-btn">Home</a>
+                 <a href="Main_Dashboard.php" class="home-btn">Home</a>
 
             </div>
         </form>
