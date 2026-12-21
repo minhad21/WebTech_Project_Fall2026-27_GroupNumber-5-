@@ -23,7 +23,7 @@ $countries = ["Bangladesh", "USA", "UK", "Australia", "Japan", "India", "Pakista
     <div class="topnav">
         <a href="StaffDashboard.php">Dashboard</a>
         <a href="StaffProfile.php">My Profile</a>
-        <a href="index.php">Home</a>
+        <a href="Main_Dashboard.php">Home</a>
     </div>
 
     <div class="welcome">

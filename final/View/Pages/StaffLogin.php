@@ -59,7 +59,7 @@ require_once __DIR__ ."/../../Controller/Staff_Login_Controller.php";
             </p>
         </form>
 
-        <a href="index.php" class="back-home">Back to Home</a>
+        <a href="Main_Dashboard.php" class="back-home">Back to Home</a>
     </div>
 </body>
 </html>

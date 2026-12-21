@@ -1,7 +1,7 @@
 
 <?php
 
-class Database{
+class Database {
 
     private $host = "localhost";
     private $user = "root";
@@ -12,10 +12,14 @@ class Database{
 
     public function __construct()
     {
-        $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+        $this->conn = new mysqli(
+            $this->host,
+            $this->user,
+            $this->pass,
+            $this->dbname
+        );
 
-        if($this->conn->connect_error)
-        {
+        if ($this->conn->connect_error) {
             die("Database connection failed: " . $this->conn->connect_error);
         }
 
@@ -24,14 +28,15 @@ class Database{
 
     public function __destruct()
     {
-        if($this->conn)
-        {
+        if ($this->conn) {
             $this->conn->close();
         }
     }
 
 
-    // Staff User Functions
+    // =====================================
+    // STAFF USER FUNCTIONS
+    // =====================================
 
     public function staffExist($username, $email)
     {
@@ -60,7 +65,17 @@ class Database{
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ssssssss", $name, $age, $email, $gender, $phone, $country, $username, $hashedPassword);
+        $stmt->bind_param(
+            "ssssssss",
+            $name,
+            $age,
+            $email,
+            $gender,
+            $phone,
+            $country,
+            $username,
+            $hashedPassword
+        );
 
         $success = $stmt->execute();
 
@@ -85,8 +100,7 @@ class Database{
 
         $stmt->close();
 
-        if($user && password_verify($Password, $user["Password"]))
-        {
+        if ($user && password_verify($Password, $user["Password"])) {
             return $user;
         }
 
@@ -112,8 +126,6 @@ class Database{
         return $staff;
     }
 
-
-    // Staff Profile / Password Reset Functions
 
     public function getStaffById($id)
     {
@@ -160,7 +172,17 @@ class Database{
                 WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("sssssssi", $name, $age, $email, $gender, $phone, $country, $username, $id);
+        $stmt->bind_param(
+            "sssssssi",
+            $name,
+            $age,
+            $email,
+            $gender,
+            $phone,
+            $country,
+            $username,
+            $id
+        );
 
         $success = $stmt->execute();
 
@@ -235,19 +257,22 @@ class Database{
 
         $stmt->close();
 
-        if(!$row)
-        {
+        if (!$row) {
             return null;
         }
 
         $stored = substr(preg_replace("/\D/", "", $row["Phone_Number"]), -10);
         $given = substr(preg_replace("/\D/", "", $phone), -10);
 
-        return ($stored !== "" && hash_equals($stored, $given)) ? (int)$row["id"] : null;
+        return ($stored !== "" && hash_equals($stored, $given))
+            ? (int)$row["id"]
+            : null;
     }
 
 
-    // Ticket Functions
+    // =====================================
+    // TICKET FUNCTIONS
+    // =====================================
 
     public function getTicketStats()
     {
@@ -305,7 +330,9 @@ class Database{
     }
 
 
-    // Organizer Functions
+    // =====================================
+    // ORGANIZER FUNCTIONS
+    // =====================================
 
     public function organizerExist($OrganizerID, $Email)
     {
@@ -368,8 +395,7 @@ class Database{
 
         $stmt->close();
 
-        if($user && password_verify($Password, $user["password"]))
-        {
+        if ($user && password_verify($Password, $user["password"])) {
             return $user;
         }
 
@@ -377,7 +403,9 @@ class Database{
     }
 
 
-    // Organizer Event Functions
+    // =====================================
+    // ORGANIZER EVENT FUNCTIONS
+    // =====================================
 
     public function createEvent($OrganizerID, $EventName, $EventType, $EventDate, $EventTime, $EventVenue, $NumberOfGuests, $EventDescription)
     {
@@ -421,8 +449,7 @@ class Database{
 
         $result = $stmt->get_result();
 
-        while($row = $result->fetch_assoc())
-        {
+        while ($row = $result->fetch_assoc()) {
             $events[] = $row;
         }
 
@@ -432,8 +459,9 @@ class Database{
     }
 
 
-
-    // Customer User Functions
+    // =====================================
+    // CUSTOMER USER FUNCTIONS
+    // =====================================
 
     public function userExist($username, $email)
     {
@@ -462,7 +490,20 @@ class Database{
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("sissssssss", $name, $age, $email, $gender, $dob, $phone, $address, $country, $username, $hashedPassword);
+
+        $stmt->bind_param(
+            "sissssssss",
+            $name,
+            $age,
+            $email,
+            $gender,
+            $dob,
+            $phone,
+            $address,
+            $country,
+            $username,
+            $hashedPassword
+        );
 
         $success = $stmt->execute();
 
@@ -487,12 +528,188 @@ class Database{
 
         $stmt->close();
 
-        if($user && password_verify($Password, $user["Password"]))
-        {
+        if ($user && password_verify($Password, $user["Password"])) {
             return $user;
         }
 
         return null;
     }
+
+
+    // =====================================
+    // ADMIN FUNCTIONS
+    // =====================================
+
+    public function adminExist($username, $email)
+    {
+        $sql = "SELECT id FROM admin_users
+                WHERE username = ? OR email = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $username, $email);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows > 0;
+
+        $stmt->close();
+
+        return $exist;
+    }
+
+
+    public function registerAdmin($name, $email, $phone, $username, $password)
+    {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO admin_users (fullname, email, phone, username, pass)
+                VALUES (?, ?, ?, ?, ?)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssss", $name, $email, $phone, $username, $hashedPassword);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    public function loginAdmin($username, $password)
+    {
+        $sql = "SELECT id, fullname AS name, username, pass
+                FROM admin_users
+                WHERE username = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $admin = $result->fetch_assoc();
+
+        $stmt->close();
+
+        if ($admin && password_verify($password, $admin["pass"])) {
+            unset($admin["pass"]);
+            return $admin;
+        }
+
+        return null;
+    }
+
+
+    // =====================================
+    // ADMIN SUMMARY FUNCTIONS
+    // =====================================
+
+    public function getSummary()
+    {
+        $sql = "SELECT total_users, total_events, total_bookings
+                FROM admin_summary
+                WHERE id = 1";
+
+        $result = $this->conn->query($sql);
+        $row = $result ? $result->fetch_assoc() : null;
+
+        return [
+            "total_users" => (int)($row["total_users"] ?? 0),
+            "total_events" => (int)($row["total_events"] ?? 0),
+            "total_bookings" => (int)($row["total_bookings"] ?? 0)
+        ];
+    }
+
+
+    public function updateSummary($users, $events, $bookings)
+    {
+        $sql = "INSERT INTO admin_summary (id, total_users, total_events, total_bookings)
+                VALUES (1, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    total_users = VALUES(total_users),
+                    total_events = VALUES(total_events),
+                    total_bookings = VALUES(total_bookings)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("iii", $users, $events, $bookings);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    // =====================================
+    // CATEGORY FUNCTIONS
+    // =====================================
+
+    public function getCategories()
+    {
+        $categories = array();
+
+        $sql = "SELECT id, category_name FROM categories ORDER BY id ASC";
+
+        $result = $this->conn->query($sql);
+
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $categories[] = $row;
+            }
+        }
+
+        return $categories;
+    }
+
+
+    public function categoryExist($categoryName)
+    {
+        $sql = "SELECT id FROM categories WHERE category_name = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $categoryName);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows > 0;
+
+        $stmt->close();
+
+        return $exist;
+    }
+
+
+    public function addCategory($categoryName)
+    {
+        $sql = "INSERT INTO categories (category_name) VALUES (?)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $categoryName);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    public function deleteCategory($id)
+    {
+        $sql = "DELETE FROM categories WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+
+        $success = $stmt->execute() && $stmt->affected_rows > 0;
+
+        $stmt->close();
+
+        return $success;
+    }
+
 }
+
 ?>
