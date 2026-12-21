@@ -1,7 +1,7 @@
 
 <?php
 
-require_once __DIR__ . "/../Model/customer_db.php";
+require_once __DIR__ . "/../Model/db.php";
 
 function validateName($Name)
 {

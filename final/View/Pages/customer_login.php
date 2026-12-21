@@ -82,12 +82,12 @@ require_once __DIR__ . "/../../Controller/Customer_Login_Controller.php";
 
                 <p class="register-link">
                     Don't have an account?
-                    <a href="CustomerRegistration.php">Register Now</a>
+                    <a href="Customer_registration.php">Register Now</a>
                 </p>
 
             </form>
 
-            <a href="index.php" class="back-home">Back to Home</a>
+            <a href="Main_Dashboard.php" class="back-home">Back to Home</a>
 
         </div>
 

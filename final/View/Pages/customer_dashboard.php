@@ -16,13 +16,13 @@
         <div class="logo">Eventora</div>
 
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.php">Home</a>
             <a href="#events">Browse Events</a>
             <a href="#bookings">My Bookings</a>
             <a href="#profile">My Profile</a>
             
 
-        <a href="customer_login.html" class="logout-btn">Logout</a>
+        <a href="customer_login.php" class="logout-btn">Logout</a>
     </header>
 
     

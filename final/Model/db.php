@@ -431,7 +431,7 @@ class Database{
         return $events;
     }
 
-}
+
 
     // Customer User Functions
 
@@ -494,5 +494,5 @@ class Database{
 
         return null;
     }
-
+}
 ?>

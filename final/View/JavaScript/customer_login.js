@@ -1,72 +1,44 @@
 
 function customerLoginUser()
 {
-    let validUsername = validateUsername();
-    let validPassword = validatePassword();
-
     let username = document.getElementById("username").value.trim();
     let password = document.getElementById("password").value;
 
-    let Error = document.getElementById("loginError");
+    let usernameError = document.getElementById("usernameError");
+    let passwordError = document.getElementById("passwordError");
+    let loginError = document.getElementById("loginError");
 
-    Error.innerHTML = "";
+    usernameError.innerHTML = "";
+    passwordError.innerHTML = "";
+    loginError.innerHTML = "";
 
-    if(validUsername && validPassword)
+    let valid = true;
+
+    // Username or Email Validation
+    if(username === "")
     {
-        if(username == "emon" && password == "123456")
-        {
-            alert("Login Successful!");
+        usernameError.innerHTML = "Username or Email is required";
+        valid = false;
+    }
 
-            window.location.href = "customer_dashboard.html";
-        }
-        else
-        {
-            Error.innerHTML = "Invalid Username or Password";
-            return false;
-        }
+    // Password Validation
+    if(password === "")
+    {
+        passwordError.innerHTML = "Password is required";
+        valid = false;
+    }
+
+    // Allow PHP to process login
+    if(valid)
+    {
+        return true;
     }
 
     return false;
 }
 
 
-// Username Validation
-function validateUsername()
-{
-    let username = document.getElementById("username").value.trim();
-    let Error = document.getElementById("usernameError");
-
-    if(username == "")
-    {
-        Error.innerHTML = "Username is required";
-        return false;
-    }
-    else
-    {
-        Error.innerHTML = "username:"+username;
-        return true;
-    }
-}
-
-
-// Password Validation
-function validatePassword()
-{
-    let password = document.getElementById("password").value;
-    let Error = document.getElementById("passwordError");
-
-    if(password == "")
-    {
-        Error.innerHTML = "Password is required";
-        return false;
-    }
-    else
-    {
-        Error.innerHTML = "password:"+password;
-        return true;
-    }
-}
-
+// Reset Function
 function resetForm()
 {
     document.getElementById("usernameError").innerHTML = "";

@@ -1,6 +1,6 @@
 
 <?php
-require_once __DIR__ . "/../Model/customer_db.php";
+require_once __DIR__ . "/../Model/db.php";
 
 session_start();
 
@@ -79,11 +79,22 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             $_SESSION["customer_name"] = $User["Full_Name"];
             $_SESSION["customer_username"] = $User["Username"];
 
-            $Message = "Logged In Successfully!";
+            if($User)
+{
+    session_regenerate_id(true);
 
-            // Dashboard redirect can be added here
-            // header("Location: CustomerDashboard.php");
-            // exit();
+    $_SESSION["customer_logged_in"] = true;
+    $_SESSION["customer_id"] = $User["id"];
+    $_SESSION["customer_name"] = $User["Full_Name"];
+    $_SESSION["customer_username"] = $User["Username"];
+
+    header("Location: customer_dashboard.php");
+    exit();
+}
+else
+{
+    $Message = "Invalid Username or Password";
+}
         }
         else
         {
