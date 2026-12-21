@@ -1,4 +1,44 @@
 
+<?php
+session_start();
+
+// Logout handling - no separate logout file needed
+if (isset($_GET["logout"]) && $_GET["logout"] === "1") {
+    $_SESSION = array();
+
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            "",
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+
+    session_destroy();
+
+    header("Location: customer_login.php");
+    exit();
+}
+
+// Customer login check
+if (
+    !isset($_SESSION["customer_logged_in"]) ||
+    $_SESSION["customer_logged_in"] !== true
+) {
+    header("Location: customer_login.php");
+    exit();
+}
+
+$customerName = $_SESSION["customer_name"] ?? "Customer";
+$customerUsername = $_SESSION["customer_username"] ?? "";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +51,6 @@
 
 <body>
 
-    
     <header>
         <div class="logo">Eventora</div>
 
@@ -20,18 +59,16 @@
             <a href="#events">Browse Events</a>
             <a href="#bookings">My Bookings</a>
             <a href="#profile">My Profile</a>
-            
 
-        <a href="customer_login.php" class="logout-btn">Logout</a>
+            <a href="customer_dashboard.php?logout=1" class="logout-btn">Logout</a>
+        </nav>
     </header>
 
-    
     <section class="welcome">
-        <h1>Welcome to Eventora!</h1>
+        <h1>Welcome to Eventora, <?php echo htmlspecialchars($customerName); ?>!</h1>
         <p>Discover events and book your tickets easily.</p>
     </section>
 
-    
     <section class="summary">
         <div class="summary-card">
             <h3>Upcoming Events</h3>
@@ -49,7 +86,6 @@
         </div>
     </section>
 
-    
     <section class="events-section" id="events">
 
         <h2>Explore Upcoming Events</h2>
@@ -68,7 +104,6 @@
             <button type="button">Search</button>
         </div>
 
-        
         <div class="event-container">
 
             <div class="event-card">
@@ -116,7 +151,6 @@
         </div>
     </section>
 
-    
     <section class="booking-section" id="bookings">
         <h2>My Recent Bookings</h2>
 
@@ -147,15 +181,20 @@
         </table>
     </section>
 
-    
     <section class="profile-section" id="profile">
         <h2>My Profile</h2>
-        <p><strong>Name:</strong> Minhad Karim Emon</p>
-        <p><strong>Email:</strong> minhad@gmail.com</p>
-        <p><strong>Phone:</strong> 01XXXXXXXXX</p>
+
+        <p>
+            <strong>Name:</strong>
+            <?php echo htmlspecialchars($customerName); ?>
+        </p>
+
+        <p>
+            <strong>Username:</strong>
+            <?php echo htmlspecialchars($customerUsername); ?>
+        </p>
     </section>
 
-    
     <footer>
         <p>&copy; 2026 Eventora. All Rights Reserved.</p>
     </footer>

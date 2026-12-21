@@ -44,6 +44,8 @@ class Database {
                 WHERE Username = ? OR Email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
         $stmt->store_result();
@@ -51,7 +53,6 @@ class Database {
         $exist = $stmt->num_rows > 0;
 
         $stmt->close();
-
         return $exist;
     }
 
@@ -65,6 +66,8 @@ class Database {
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param(
             "ssssssss",
             $name,
@@ -78,7 +81,6 @@ class Database {
         );
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -92,6 +94,8 @@ class Database {
                 WHERE Username = ? OR Email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("ss", $UserName, $UserName);
         $stmt->execute();
 
@@ -115,6 +119,8 @@ class Database {
                 WHERE Username = ? OR Email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("ss", $username, $username);
         $stmt->execute();
 
@@ -122,7 +128,6 @@ class Database {
         $staff = $result->fetch_assoc();
 
         $stmt->close();
-
         return $staff;
     }
 
@@ -134,6 +139,8 @@ class Database {
                 WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("i", $id);
         $stmt->execute();
 
@@ -141,7 +148,6 @@ class Database {
         $staff = $result->fetch_assoc();
 
         $stmt->close();
-
         return $staff;
     }
 
@@ -152,6 +158,8 @@ class Database {
                 WHERE (Username = ? OR Email = ?) AND id <> ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("ssi", $username, $email, $id);
         $stmt->execute();
         $stmt->store_result();
@@ -159,7 +167,6 @@ class Database {
         $exist = $stmt->num_rows > 0;
 
         $stmt->close();
-
         return $exist;
     }
 
@@ -172,6 +179,8 @@ class Database {
                 WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param(
             "sssssssi",
             $name,
@@ -185,7 +194,6 @@ class Database {
         );
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -197,6 +205,8 @@ class Database {
         $sql = "SELECT Password FROM staff_users WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("i", $id);
         $stmt->execute();
 
@@ -216,10 +226,11 @@ class Database {
         $sql = "UPDATE staff_users SET Password = ? WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("si", $hashedPassword, $id);
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -231,12 +242,13 @@ class Database {
         $sql = "DELETE FROM staff_users WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("i", $id);
 
         $success = $stmt->execute() && $stmt->affected_rows > 0;
 
         $stmt->close();
-
         return $success;
     }
 
@@ -249,6 +261,8 @@ class Database {
                 LIMIT 1";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("ss", $usernameOrEmail, $usernameOrEmail);
         $stmt->execute();
 
@@ -257,9 +271,7 @@ class Database {
 
         $stmt->close();
 
-        if (!$row) {
-            return null;
-        }
+        if (!$row) return null;
 
         $stored = substr(preg_replace("/\D/", "", $row["Phone_Number"]), -10);
         $given = substr(preg_replace("/\D/", "", $phone), -10);
@@ -301,6 +313,8 @@ class Database {
                 LIMIT 1";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("s", $bookingRef);
         $stmt->execute();
 
@@ -308,7 +322,6 @@ class Database {
         $ticket = $result->fetch_assoc();
 
         $stmt->close();
-
         return $ticket;
     }
 
@@ -320,12 +333,13 @@ class Database {
                 WHERE Booking_Reference = ? AND Check_In_Status = 'Pending'";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("s", $bookingRef);
 
         $success = $stmt->execute() && $stmt->affected_rows > 0;
 
         $stmt->close();
-
         return $success;
     }
 
@@ -340,6 +354,8 @@ class Database {
                 WHERE OrganizerID = ? OR email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("ss", $OrganizerID, $Email);
         $stmt->execute();
         $stmt->store_result();
@@ -347,7 +363,6 @@ class Database {
         $exist = $stmt->num_rows > 0;
 
         $stmt->close();
-
         return $exist;
     }
 
@@ -361,6 +376,7 @@ class Database {
                 VALUES (?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
 
         $stmt->bind_param(
             "ssssss",
@@ -373,7 +389,6 @@ class Database {
         );
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -387,6 +402,8 @@ class Database {
                 WHERE OrganizerID = ? OR email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("ss", $OrganizerID, $OrganizerID);
         $stmt->execute();
 
@@ -414,6 +431,7 @@ class Database {
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
 
         $stmt->bind_param(
             "isssssis",
@@ -428,7 +446,6 @@ class Database {
         );
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -444,6 +461,8 @@ class Database {
                 ORDER BY id DESC";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return $events;
+
         $stmt->bind_param("i", $OrganizerID);
         $stmt->execute();
 
@@ -454,7 +473,6 @@ class Database {
         }
 
         $stmt->close();
-
         return $events;
     }
 
@@ -469,6 +487,8 @@ class Database {
                 WHERE Username = ? OR Email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
         $stmt->store_result();
@@ -476,7 +496,6 @@ class Database {
         $exist = $stmt->num_rows > 0;
 
         $stmt->close();
-
         return $exist;
     }
 
@@ -490,6 +509,7 @@ class Database {
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
 
         $stmt->bind_param(
             "sissssssss",
@@ -506,7 +526,6 @@ class Database {
         );
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -517,9 +536,12 @@ class Database {
     {
         $sql = "SELECT id, Full_Name, Username, Password
                 FROM customer_users
-                WHERE Username = ? OR Email = ?";
+                WHERE Username = ? OR Email = ?
+                LIMIT 1";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("ss", $UserName, $UserName);
         $stmt->execute();
 
@@ -529,6 +551,7 @@ class Database {
         $stmt->close();
 
         if ($user && password_verify($Password, $user["Password"])) {
+            unset($user["Password"]);
             return $user;
         }
 
@@ -546,6 +569,8 @@ class Database {
                 WHERE username = ? OR email = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
         $stmt->store_result();
@@ -553,7 +578,6 @@ class Database {
         $exist = $stmt->num_rows > 0;
 
         $stmt->close();
-
         return $exist;
     }
 
@@ -566,10 +590,11 @@ class Database {
                 VALUES (?, ?, ?, ?, ?)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("sssss", $name, $email, $phone, $username, $hashedPassword);
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -584,6 +609,8 @@ class Database {
                 LIMIT 1";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return null;
+
         $stmt->bind_param("s", $username);
         $stmt->execute();
 
@@ -632,10 +659,11 @@ class Database {
                     total_bookings = VALUES(total_bookings)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("iii", $users, $events, $bookings);
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -669,6 +697,8 @@ class Database {
         $sql = "SELECT id FROM categories WHERE category_name = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("s", $categoryName);
         $stmt->execute();
         $stmt->store_result();
@@ -676,7 +706,6 @@ class Database {
         $exist = $stmt->num_rows > 0;
 
         $stmt->close();
-
         return $exist;
     }
 
@@ -686,10 +715,11 @@ class Database {
         $sql = "INSERT INTO categories (category_name) VALUES (?)";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("s", $categoryName);
 
         $success = $stmt->execute();
-
         $stmt->close();
 
         return $success;
@@ -701,12 +731,13 @@ class Database {
         $sql = "DELETE FROM categories WHERE id = ?";
 
         $stmt = $this->conn->prepare($sql);
+        if (!$stmt) return false;
+
         $stmt->bind_param("i", $id);
 
         $success = $stmt->execute() && $stmt->affected_rows > 0;
 
         $stmt->close();
-
         return $success;
     }
 
