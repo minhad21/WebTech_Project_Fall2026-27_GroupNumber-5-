@@ -1,0 +1,226 @@
+body{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin: 40px;
+    background-color: #eef8ee;
+    color: #2e7d32;
+    text-align: center;
+}
+
+h1{
+    color: black;
+    margin-bottom: 10px;
+}
+
+/* Form in the center of the page */
+form{
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+fieldset{
+    border: 1px solid #2e7d32;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+}
+
+legend{
+    color: #2e7d32;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+label{
+    display: block;
+    margin-bottom: 5px;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+input{
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 4px;
+    border-radius: 1px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+/* Checkbox and its label on one line */
+input[type="checkbox"]{
+    width: auto;
+}
+
+.remember{
+    margin: 8px 0 12px;
+}
+
+.remember input{
+    display: inline;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+}
+
+.remember label{
+    display: inline;
+    margin: 0;
+    vertical-align: middle;
+}
+
+/* Buttons */
+#submit{
+    width: auto;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #2e7d32;
+    color: white;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#submit:hover{
+    background-color: #1b5e20;
+}
+
+input[type="reset"]{
+    width: auto;
+    padding: 10px 20px;
+    margin-top: 10px;
+    margin-left: 8px;
+    background-color: #dddddd;
+    color: #333333;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Messages */
+.error{
+    display: block;
+    color: red;
+    font-size: 14px;
+    min-height: 18px;
+    margin-bottom: 10px;
+}
+
+.hint{
+    display: block;
+    font-size: 12px;
+    color: #666666;
+    margin-bottom: 4px;
+}
+
+a{
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* Admin Dashboard - works on top of Design.css (green theme) */
+
+body.admin form{
+    max-width: 700px;
+}
+
+.header.attached{
+    background-color: #2e7d32;
+    color: white;
+    margin: -40px -40px 0 -40px;
+    padding: 15px 0;
+}
+
+.header.attached h1,
+.header.attached h2{
+    color: white;
+    margin: 4px 0;
+}
+
+.topnav{
+    background-color: #1b5e20;
+    margin: 0 -40px 15px -40px;
+    padding: 10px;
+}
+
+.topnav a{
+    display: inline-block;
+    background-color: white;
+    color: #2e7d32;
+    text-decoration: none;
+    padding: 6px 18px;
+    margin: 0 5px;
+    border-radius: 20px;
+}
+
+.topnav a:hover{
+    background-color: #c8e6c9;
+}
+
+.userbar{
+    text-align: right;
+    padding: 5px 0 15px;
+    font-weight: bold;
+}
+
+body.admin table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+body.admin td,
+body.admin th{
+    padding: 6px;
+}
+
+#categoryList td,
+#categoryList th{
+    border: 1px solid #2e7d32;
+    text-align: center;
+}
+
+/* Delete form inside table must not use the 700px form width rule */
+#categoryList form{
+    max-width: none;
+    margin: 0;
+    text-align: center;
+}
+
+#updateSummary,
+#addCategoryBtn,
+#logoutBtn{
+    width: auto;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+#updateSummary:hover,
+#addCategoryBtn:hover,
+#logoutBtn:hover{
+    background-color: #1b5e20;
+}
+
+.deleteBtn{
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 5px 14px;
+    cursor: pointer;
+}
+
+.logout-row{
+    text-align: center;
+    margin: 20px 0;
+}
+
+.footer{
+    background-color: #2e7d32;
+    color: white;
+    margin: 30px -40px -40px -40px;
+    padding: 10px;
+}
