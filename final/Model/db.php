@@ -1,4 +1,3 @@
-
 <?php
 
 class Database{
@@ -431,8 +430,6 @@ class Database{
         return $events;
     }
 
-}
-
     // Customer User Functions
 
     public function userExist($username, $email)
@@ -494,5 +491,179 @@ class Database{
 
         return null;
     }
+
+
+    // Admin Functions (table: admin_users)
+
+    public function adminExist($username, $email)
+    {
+        $sql = "SELECT id FROM admin_users
+                WHERE username = ? OR email = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $username, $email);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows > 0;
+
+        $stmt->close();
+
+        return $exist;
+    }
+
+
+    public function registerAdmin($name, $email, $phone, $username, $password)
+    {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO admin_users (fullname, email, phone, username, pass)
+                VALUES (?, ?, ?, ?, ?)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssss", $name, $email, $phone, $username, $hashedPassword);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    public function loginAdmin($username, $password)
+    {
+        $sql = "SELECT id, fullname AS name, username, pass
+                FROM admin_users
+                WHERE username = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $admin = $result->fetch_assoc();
+
+        $stmt->close();
+
+        if($admin && password_verify($password, $admin["pass"]))
+        {
+            unset($admin["pass"]);
+            return $admin;
+        }
+
+        return null;
+    }
+
+
+    // Summary Functions (table: admin_summary, single row with id = 1)
+
+    public function getSummary()
+    {
+        $sql = "SELECT total_users, total_events, total_bookings
+                FROM admin_summary
+                WHERE id = 1";
+
+        $result = $this->conn->query($sql);
+        $row = $result ? $result->fetch_assoc() : null;
+
+        return [
+            "total_users" => (int)($row["total_users"] ?? 0),
+            "total_events" => (int)($row["total_events"] ?? 0),
+            "total_bookings" => (int)($row["total_bookings"] ?? 0)
+        ];
+    }
+
+
+    public function updateSummary($users, $events, $bookings)
+    {
+        $sql = "INSERT INTO admin_summary (id, total_users, total_events, total_bookings)
+                VALUES (1, ?, ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    total_users = VALUES(total_users),
+                    total_events = VALUES(total_events),
+                    total_bookings = VALUES(total_bookings)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("iii", $users, $events, $bookings);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    // Category Functions (table: categories)
+
+    public function getCategories()
+    {
+        $categories = array();
+
+        $sql = "SELECT id, category_name FROM categories ORDER BY id ASC";
+
+        $result = $this->conn->query($sql);
+
+        if($result)
+        {
+            while($row = $result->fetch_assoc())
+            {
+                $categories[] = $row;
+            }
+        }
+
+        return $categories;
+    }
+
+
+    public function categoryExist($categoryName)
+    {
+        $sql = "SELECT id FROM categories WHERE category_name = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $categoryName);
+        $stmt->execute();
+        $stmt->store_result();
+
+        $exist = $stmt->num_rows > 0;
+
+        $stmt->close();
+
+        return $exist;
+    }
+
+
+    public function addCategory($categoryName)
+    {
+        $sql = "INSERT INTO categories (category_name) VALUES (?)";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $categoryName);
+
+        $success = $stmt->execute();
+
+        $stmt->close();
+
+        return $success;
+    }
+
+
+    public function deleteCategory($id)
+    {
+        $sql = "DELETE FROM categories WHERE id = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+
+        $success = $stmt->execute() && $stmt->affected_rows > 0;
+
+        $stmt->close();
+
+        return $success;
+    }
+
+}
 
 ?>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -146,11 +145,11 @@
             <!-- Admin -->
             <div class="role-card">
 
-                <a href="#">
-                    <h3>Admin (Not Available)</h3>
+                <a href="Admin_Login.php">
+                    <h3>Admin</h3>
                 </a>
 
-                <p>Admin login page is not included in this project yet.</p>
+                <p>Manage users, events and overall system activities.</p>
 
             </div>
 

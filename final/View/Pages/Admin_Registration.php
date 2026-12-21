@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/RegistrationController.php";
+include "../../Controller/Admin_RegistrationController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
