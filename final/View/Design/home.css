@@ -1,209 +1,319 @@
 
+/* ==============================
+   GENERAL STYLE
+============================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background-color: #f5f7fc;
-    color: #222;
-}
-
-/* Header */
-header {
-    background-color: #ffffff;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.logo h2 {
-    color: #3157d5;
-    font-size: 28px;
-}
-
-nav a {
-    text-decoration: none;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
     color: #333;
-    margin-left: 22px;
-    font-size: 15px;
 }
 
-nav a:hover {
-    color: #3157d5;
-}
 
-.register-btn {
-    background-color: #3157d5;
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background-color: #263B50;
     color: white;
-    padding: 10px 18px;
-    border-radius: 5px;
-}
-
-/* Hero */
-.hero {
-    min-height: 430px;
-    background: linear-gradient(120deg, #243b80, #4268dc);
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 20px;
     display: flex;
-    align-items: center;
-    padding: 60px 10%;
-    color: white;
+    flex-direction: column;
 }
 
-.hero-content {
-    max-width: 650px;
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 55px;
 }
 
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 20px;
+.logo span {
+    color: #78B9E8;
 }
 
-.hero p {
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
-
-.btn {
-    display: inline-block;
-    background-color: #3157d5;
-    color: white;
-    text-decoration: none;
-    padding: 11px 20px;
-    border-radius: 5px;
-    margin-top: 12px;
-}
-
-.hero .btn {
-    background-color: white;
-    color: #3157d5;
-}
-
-.secondary-btn {
-    margin-left: 10px;
-}
-
-/* Common Section */
-section h2 {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 30px;
-}
-
-/* About */
-.about {
-    padding: 65px 12%;
-    text-align: center;
-}
-
-.about p {
-    line-height: 1.8;
-    font-size: 16px;
-    color: #555;
-}
-
-/* Events */
-.events {
-    padding: 60px 7%;
-    background-color: #ffffff;
-}
-
-.event-container {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-.event-card {
-    background-color: #f5f7fc;
-    padding: 25px;
-    width: 300px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
-
-.event-card h3 {
-    color: #3157d5;
+.menu-title {
+    font-size: 12px;
+    color: #b8c7d6;
     margin-bottom: 15px;
 }
 
-.event-card p {
-    margin: 12px 0;
-    color: #555;
-}
-
-/* User Roles */
-.roles {
-    padding: 60px 7%;
-}
-
-.role-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.role-card {
-    background-color: white;
-    padding: 25px;
-    width: 230px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
-
-.role-card h3 {
-    color: #3157d5;
-    margin-bottom: 12px;
-}
-
-.role-card p {
-    color: #555;
-    line-height: 1.6;
-}
-
-/* Footer */
-footer {
-    background-color: #1d2c50;
+.menu-item {
+    display: block;
+    padding: 12px;
     color: white;
-    text-align: center;
-    padding: 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    background-color: #36516b;
+}
+
+.menu-item:hover {
+    background-color: #4a6b89;
+}
+
+.menu-icon {
+    margin-right: 10px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 12px;
+    color: #c5d2df;
     line-height: 1.8;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
 
-    header {
-        flex-direction: column;
-        gap: 20px;
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+    margin-left: 230px;
+    padding: 25px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.top-header h2 {
+    color: #263B50;
+    margin-bottom: 5px;
+}
+
+.top-header p {
+    font-size: 14px;
+    color: #777;
+}
+
+.header-brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #4A9BCF;
+}
+
+
+/* ==============================
+   WELCOME SECTION
+============================== */
+
+.welcome-section {
+    background-color: #dceefa;
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+.welcome-label {
+    font-size: 12px;
+    color: #398BC4;
+    font-weight: bold;
+}
+
+.welcome-section h1 {
+    margin: 15px 0;
+    color: #263B50;
+    font-size: 30px;
+}
+
+.welcome-section p {
+    color: #526A80;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   ACCESS SECTION
+============================== */
+
+.access-section {
+    margin-top: 35px;
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #263B50;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   USER CARDS
+============================== */
+
+.user-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.user-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px;
+    min-height: 140px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    text-decoration: none;
+    color: #333;
+}
+
+.user-card:hover {
+    background-color: #f0f8fd;
+    border-color: #78B9E8;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+
+    background-color: #e8f4fc;
+    color: #398BC4;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+    border-radius: 7px;
+}
+
+.card-content h3 {
+    color: #263B50;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card-arrow {
+    margin-left: auto;
+    align-self: flex-start;
+    color: #398BC4;
+    font-size: 20px;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.main-footer {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+.main-footer p {
+    font-size: 12px;
+    color: #777;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media screen and (max-width: 800px) {
+
+    .sidebar {
+        width: 190px;
     }
 
-    nav {
-        text-align: center;
-        line-height: 2.5;
+    .main-content {
+        margin-left: 190px;
+        padding: 20px;
     }
 
-    nav a {
-        margin: 5px;
+    .user-container {
+        grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-        font-size: 32px;
-    }
+}
 
-    .event-card {
+@media screen and (max-width: 600px) {
+
+    .sidebar {
         width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px;
     }
 
-    .role-card {
-        width: 100%;
+    .logo {
+        margin-bottom: 20px;
     }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .header-brand {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .user-container {
+        grid-template-columns: 1fr;
+    }
+
+    .user-card {
+        padding: 20px;
+    }
+
 }

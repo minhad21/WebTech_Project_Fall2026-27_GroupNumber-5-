@@ -1,75 +1,99 @@
 
+// =====================================
+// CUSTOMER LOGIN VALIDATION
+// =====================================
+
 function customerLoginUser()
 {
-    let validUsername = validateUsername();
-    let validPassword = validatePassword();
-
     let username = document.getElementById("username").value.trim();
+
     let password = document.getElementById("password").value;
 
-    let Error = document.getElementById("loginError");
+    let usernameError = document.getElementById("usernameError");
 
-    Error.innerHTML = "";
+    let passwordError = document.getElementById("passwordError");
 
-    if(validUsername && validPassword)
+    let loginError = document.getElementById("loginError");
+
+
+    // Clear previous errors
+
+    usernameError.innerHTML = "";
+
+    passwordError.innerHTML = "";
+
+    loginError.innerHTML = "";
+
+
+    let valid = true;
+
+
+    // =====================================
+    // USERNAME OR EMAIL VALIDATION
+    // =====================================
+
+    if (username === "")
     {
-        if(username == "emon" && password == "123456")
-        {
-            alert("Login Successful!");
+        usernameError.innerHTML = "Username or Email is required";
 
-            window.location.href = "customer_dashboard.html";
-        }
-        else
+        valid = false;
+    }
+    else
+    {
+        let usernamePattern = /^[a-zA-Z0-9_]{4,20}$/;
+
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (
+            !usernamePattern.test(username) &&
+            !emailPattern.test(username)
+        )
         {
-            Error.innerHTML = "Invalid Username or Password";
-            return false;
+            usernameError.innerHTML = "Enter a valid Username or Email";
+
+            valid = false;
         }
+    }
+
+
+    // =====================================
+    // PASSWORD VALIDATION
+    // =====================================
+
+    if (password === "")
+    {
+        passwordError.innerHTML = "Password is required";
+
+        valid = false;
+    }
+
+
+    // =====================================
+    // FORM SUBMISSION
+    // =====================================
+
+    if (valid)
+    {
+        // Allow PHP Controller to process login
+
+        return true;
     }
 
     return false;
 }
 
 
-// Username Validation
-function validateUsername()
-{
-    let username = document.getElementById("username").value.trim();
-    let Error = document.getElementById("usernameError");
 
-    if(username == "")
-    {
-        Error.innerHTML = "Username is required";
-        return false;
-    }
-    else
-    {
-        Error.innerHTML = "username:"+username;
-        return true;
-    }
-}
-
-
-// Password Validation
-function validatePassword()
-{
-    let password = document.getElementById("password").value;
-    let Error = document.getElementById("passwordError");
-
-    if(password == "")
-    {
-        Error.innerHTML = "Password is required";
-        return false;
-    }
-    else
-    {
-        Error.innerHTML = "password:"+password;
-        return true;
-    }
-}
+// =====================================
+// RESET FUNCTION
+// =====================================
 
 function resetForm()
 {
     document.getElementById("usernameError").innerHTML = "";
+
     document.getElementById("passwordError").innerHTML = "";
+
     document.getElementById("loginError").innerHTML = "";
 }
+

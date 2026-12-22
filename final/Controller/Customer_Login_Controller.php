@@ -1,22 +1,44 @@
 
 <?php
-require_once __DIR__ . "/../Model/customer_db.php";
 
-session_start();
+require_once __DIR__ . "/../Model/db.php";
+
+// Session configuration
+if (session_status() === PHP_SESSION_NONE) {
+
+    session_set_cookie_params([
+        "lifetime" => 0,
+        "path" => "/",
+        "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
+        "httponly" => true,
+        "samesite" => "Lax"
+    ]);
+
+    session_start();
+}
 
 
-function validateUserName($UserName)
+// If customer is already logged in
+if (
+    isset($_SESSION["customer_logged_in"]) &&
+    $_SESSION["customer_logged_in"] === true
+) {
+    header("Location: customer_dashboard.php");
+    exit();
+}
+
+
+// Username or Email Validation
+function customerValidateLoginUsername($UserName)
 {
-    if($UserName == "")
-    {
+    if ($UserName === "") {
         return "Username or Email Is Required";
     }
 
     $isUsername = preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName);
     $isEmail = filter_var($UserName, FILTER_VALIDATE_EMAIL);
 
-    if(!$isUsername && !$isEmail)
-    {
+    if (!$isUsername && !$isEmail) {
         return "Enter a valid Username or Email";
     }
 
@@ -24,71 +46,79 @@ function validateUserName($UserName)
 }
 
 
-function validatePassword($Password)
+// Password Validation
+function customerValidateLoginPassword($Password)
 {
-    if($Password == "")
-    {
+    if ($Password === "") {
         return "Password Is Required";
-    }
-
-    if(strlen($Password) < 8)
-    {
-        return "Password Must be at least 8 characters";
-    }
-
-    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $Password))
-    {
-        return "Please follow the password rules";
     }
 
     return "";
 }
 
 
-// Variables
-$UserName = $Password = "";
+// Initialize Variables
+$UserName = "";
+$Password = "";
 
-$UserNameError = $PasswordError = "";
+$UserNameError = "";
+$PasswordError = "";
 $Message = "";
 
 
-if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
-{
+// Login Operation
+if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
+
     $UserName = trim($_POST["username"] ?? "");
     $Password = $_POST["password"] ?? "";
 
 
-    // Validation
-    $UserNameError = validateUserName($UserName);
-    $PasswordError = validatePassword($Password);
+    // Server-side Validation
+    $UserNameError = customerValidateLoginUsername($UserName);
+    $PasswordError = customerValidateLoginPassword($Password);
 
 
-    // Login operation
-    if($UserNameError == "" && $PasswordError == "")
-    {
-        $db = new Database();
+    // Check Validation
+    if ($UserNameError === "" && $PasswordError === "") {
 
-        $User = $db->loginUser($UserName, $Password);
+        try {
 
-        if($User)
-        {
-            session_regenerate_id(true);
+            $db = new Database();
 
-            $_SESSION["customer_logged_in"] = true;
-            $_SESSION["customer_id"] = $User["id"];
-            $_SESSION["customer_name"] = $User["Full_Name"];
-            $_SESSION["customer_username"] = $User["Username"];
+            // Check customer login information
+            $User = $db->loginUser($UserName, $Password);
 
-            $Message = "Logged In Successfully!";
+            if ($User) {
 
-            // Dashboard redirect can be added here
-            // header("Location: CustomerDashboard.php");
-            // exit();
+                // Regenerate Session ID
+                session_regenerate_id(true);
+
+                // Store Customer Information in Session
+                $_SESSION["customer_logged_in"] = true;
+                $_SESSION["customer_id"] = $User["id"];
+                $_SESSION["customer_name"] = $User["Full_Name"];
+                $_SESSION["customer_username"] = $User["Username"];
+
+                // Redirect to Customer Dashboard
+                header("Location: customer_dashboard.php");
+                exit();
+
+            } else {
+
+                $Message = "Invalid Username or Password";
+
+            }
+
+        } catch (Throwable $e) {
+
+            error_log($e->getMessage());
+
+            $Message = "Login failed due to a server error. Please try again.";
+
         }
-        else
-        {
-            $Message = "Invalid Username or Password";
-        }
+
     }
+
 }
+
 ?>
