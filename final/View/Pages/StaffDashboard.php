@@ -61,7 +61,7 @@ require_once __DIR__ . "/../../Controller/Staff_Dashboard_Controller.php";
                     <td>
                         <form method="post" action="">
                             <button type="submit" name="viewTickets" value="<?php echo $option; ?>">
-                                View Tickets
+                                View 
                             </button>
                         </form>
                     </td>

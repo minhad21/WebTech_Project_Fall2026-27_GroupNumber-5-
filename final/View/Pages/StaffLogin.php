@@ -40,7 +40,7 @@ require_once __DIR__ ."/../../Controller/Staff_Login_Controller.php";
             <input type="password" id="password" name="password" placeholder="Enter password" value="<?php echo $Password; ?>">
         <span class="error"><?php echo $PasswordError; ?></span>
          </div>
-</div>
+    </div>
 
              <div class="remember-row">
                 <input type="checkbox" name="remember" id="remember"

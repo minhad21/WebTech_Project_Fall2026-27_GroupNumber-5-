@@ -6,7 +6,6 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 /*
- * Forgot password for staff accounts (two steps, same page):
  *   Step 1 - staff proves who they are with username/email + registered phone number
  *   Step 2 - staff chooses a new password
  */
