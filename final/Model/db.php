@@ -497,6 +497,93 @@ class Database {
         return $events;
     }
 
+public function getEventByIdForOrganizer($EventID, $OrganizerID)
+{
+    $sql = "SELECT * FROM event
+            WHERE id = ? AND organizer_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    if (!$stmt) return null;
+
+    $stmt->bind_param("ii", $EventID, $OrganizerID);
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+    $Event = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return $Event;
+}
+
+
+public function updateEvent(
+    $EventID,
+    $OrganizerID,
+    $EventName,
+    $EventType,
+    $EventDate,
+    $EventTime,
+    $EventVenue,
+    $NumberOfGuests,
+    $EventDescription
+) {
+    $sql = "UPDATE event
+            SET event_name = ?,
+                event_type = ?,
+                event_date = ?,
+                event_time = ?,
+                event_venue = ?,
+                number_of_guests = ?,
+                event_description = ?
+            WHERE id = ? AND organizer_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    if (!$stmt) return false;
+
+   $stmt->bind_param(
+    "sssssisii",
+    $EventName,
+    $EventType,
+    $EventDate,
+    $EventTime,
+    $EventVenue,
+    $NumberOfGuests,
+    $EventDescription,
+    $EventID,
+    $OrganizerID
+);
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+
+public function deleteEvent($EventID, $OrganizerID)
+{
+    $sql = "DELETE FROM event
+            WHERE id = ?
+            AND organizer_id = ?";
+
+    $stmt = $this->conn->prepare($sql);
+
+    if (!$stmt) return false;
+
+    $stmt->bind_param("ii", $EventID, $OrganizerID);
+
+    $success = $stmt->execute() && $stmt->affected_rows > 0;
+
+    $stmt->close();
+
+    return $success;
+}
+
+
 
     // =====================================
     // CUSTOMER USER FUNCTIONS

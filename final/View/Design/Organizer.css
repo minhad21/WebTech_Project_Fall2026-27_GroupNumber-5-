@@ -335,6 +335,209 @@ footer p {
     }
 
 }
+
+/* ORGANIZER NAVIGATION BAR */
+
 .navbar {
-    display: none !important;
+    width: 100%;
+    min-height: 70px;
+    background-color: #242424;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.navbar nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navbar nav ul li a:hover {
+    color: #cccccc;
+}
+/* UPDATE AND DELETE BUTTONS SIDE BY SIDE */
+
+.event-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.event-actions a,
+.event-actions button {
+    width: auto;
+    min-width: 170px;
+    padding: 12px 25px;
+    margin: 0;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.event-actions a {
+    background-color: var(--secondary);
+    color: var(--primary);
+}
+
+.event-actions button {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.event-actions a:hover,
+.event-actions button:hover {
+    opacity: 0.85;
+}
+
+/* UPDATE AND DELETE BUTTONS SIDE BY SIDE */
+
+.event-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.event-actions a,
+.event-actions form button {
+    width: auto;
+    min-width: 170px;
+    padding: 12px 25px;
+    margin: 0;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.event-actions a {
+    background-color: var(--secondary);
+    color: var(--primary);
+}
+
+.event-actions form {
+    margin: 0;
+}
+
+.event-actions form button {
+    background-color: var(--primary);
+    color: white;
+}
+
+.event-actions a:hover,
+.event-actions form button:hover {
+    opacity: 0.85;
+}
+
+
+/* UPDATE FORM BELOW EVENT DETAILS */
+
+.edit-event-form {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #F7F5F0;
+    border: 1px solid #E5DED3;
+    border-radius: 10px;
+}
+
+.edit-event-form h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.edit-event-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.edit-event-form input,
+.edit-event-form select,
+.edit-event-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+.edit-event-form textarea {
+    min-height: 80px;
+}
+
+.edit-event-form button {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.edit-event-form button:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+}
+
+.cancel-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary);
+}
+.back-home-link {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 12px 22px;
+    background-color: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+
+.back-home-link:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
 }
