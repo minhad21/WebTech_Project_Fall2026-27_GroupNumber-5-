@@ -18,7 +18,6 @@ require_once __DIR__ . "/../../Controller/Staff_Dashboard_Controller.php";
     </div>
 
     <div class="topnav">
-    <a href="attendees.php">Attendee List</a>
     <a href="StaffProfile.php">My Profile</a>
     <a href="Main_Dashboard.php">Home</a>
 </div>
