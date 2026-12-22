@@ -560,6 +560,239 @@ class Database {
 
 
     // =====================================
+    // CUSTOMER DASHBOARD FUNCTIONS
+    // =====================================
+
+    public function getCustomerById($customerId)
+    {
+        $sql = "SELECT id, Full_Name, Age, Email, Gender,
+                       DOB, Phone_Number, Address, Country, Username
+                FROM customer_users
+                WHERE id = ?
+                LIMIT 1";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) return null;
+
+        $stmt->bind_param("i", $customerId);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $customer = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $customer;
+    }
+
+
+    public function getCustomerDashboardEventStats()
+    {
+        $stats = [
+            "upcoming" => 0,
+            "completed" => 0
+        ];
+
+        $sql = "SELECT
+                    COALESCE(SUM(
+                        CASE
+                            WHEN event_date >= CURDATE()
+                            THEN 1 ELSE 0
+                        END
+                    ), 0) AS upcoming,
+
+                    COALESCE(SUM(
+                        CASE
+                            WHEN event_date < CURDATE()
+                            THEN 1 ELSE 0
+                        END
+                    ), 0) AS completed
+
+                FROM event";
+
+        $result = $this->conn->query($sql);
+
+        if ($result) {
+            $row = $result->fetch_assoc();
+
+            $stats["upcoming"] = (int)$row["upcoming"];
+            $stats["completed"] = (int)$row["completed"];
+        }
+
+        return $stats;
+    }
+    // =====================================
+// CUSTOMER EVENT LISTING FUNCTIONS
+// =====================================
+
+public function getUpcomingEventTypes()
+{
+    $types = array();
+
+    $sql = "SELECT DISTINCT event_type
+            FROM event
+            WHERE event_date >= CURDATE()
+              AND event_type IS NOT NULL
+              AND event_type <> ''
+            ORDER BY event_type ASC";
+
+    $result = $this->conn->query($sql);
+
+    if ($result) {
+        while ($row = $result->fetch_assoc()) {
+            $types[] = $row["event_type"];
+        }
+    }
+
+    return $types;
+}
+
+
+public function getUpcomingEvents($search = "", $category = "")
+{
+    $events = array();
+
+    $search = trim($search);
+    $category = trim($category);
+
+    $sql = "SELECT id, event_name, event_type, event_date,
+                   event_time, event_venue, number_of_guests,
+                   event_description
+            FROM event
+            WHERE event_date >= CURDATE()";
+
+    if ($search !== "" && $category !== "") {
+
+        $sql .= " AND (
+                    event_name LIKE ?
+                    OR event_type LIKE ?
+                    OR event_venue LIKE ?
+                    OR event_description LIKE ?
+                  )
+                  AND event_type = ?
+                  ORDER BY event_date ASC, event_time ASC";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) return $events;
+
+        $searchTerm = "%" . $search . "%";
+
+        $stmt->bind_param(
+            "sssss",
+            $searchTerm,
+            $searchTerm,
+            $searchTerm,
+            $searchTerm,
+            $category
+        );
+
+    } elseif ($search !== "") {
+
+        $sql .= " AND (
+                    event_name LIKE ?
+                    OR event_type LIKE ?
+                    OR event_venue LIKE ?
+                    OR event_description LIKE ?
+                  )
+                  ORDER BY event_date ASC, event_time ASC";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) return $events;
+
+        $searchTerm = "%" . $search . "%";
+
+        $stmt->bind_param(
+            "ssss",
+            $searchTerm,
+            $searchTerm,
+            $searchTerm,
+            $searchTerm
+        );
+
+    } elseif ($category !== "") {
+
+        $sql .= " AND event_type = ?
+                  ORDER BY event_date ASC, event_time ASC";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) return $events;
+
+        $stmt->bind_param("s", $category);
+
+    } else {
+
+        $sql .= " ORDER BY event_date ASC, event_time ASC";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) return $events;
+    }
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    while ($row = $result->fetch_assoc()) {
+        $events[] = $row;
+    }
+
+    $stmt->close();
+
+    return $events;
+}
+
+// =====================================
+// CUSTOMER BOOKING FUNCTION
+// =====================================
+
+public function createCustomerBooking(
+    $bookingReference,
+    $customerId,
+    $eventId,
+    $attendeeName,
+    $eventName,
+    $ticketQuantity
+) {
+    $sql = "INSERT INTO bookings
+            (
+                Booking_Reference,
+                customer_id,
+                event_id,
+                Attendee_Name,
+                Event_Name,
+                Ticket_Quantity,
+                Check_In_Status
+            )
+            VALUES (?, ?, ?, ?, ?, ?, 'Pending')";
+
+    $stmt = $this->conn->prepare($sql);
+
+    if (!$stmt) {
+        return false;
+    }
+
+    $stmt->bind_param(
+        "siissi",
+        $bookingReference,
+        $customerId,
+        $eventId,
+        $attendeeName,
+        $eventName,
+        $ticketQuantity
+    );
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+    // =====================================
     // ADMIN FUNCTIONS
     // =====================================
 

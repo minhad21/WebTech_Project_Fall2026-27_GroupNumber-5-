@@ -1,183 +1,240 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Eventora - Event Booking System</title>
+    <title>Eventora - Main Dashboard</title>
 
-    <link rel="stylesheet" href="../Design/home.css">
+    <link rel="stylesheet" href="../Design/Main_Dashboard.css">
+
 </head>
 
 <body>
 
-    <!-- Header Section -->
-    <header>
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
 
         <div class="logo">
-            <h2>Eventora</h2>
+            EVENTORA<span>.</span>
         </div>
 
-        <nav>
-            <a href="index.php">Home</a>
-            <a href="#about">About</a>
-            <a href="#events">Events</a>
-        </nav>
+        <!-- SIDEBAR MENU -->
 
-    </header>
+        <div class="sidebar-menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="#overview" class="menu-item active">
+                <span class="menu-icon">▦</span>
+                Dashboard
+            </a>
+
+        </div>
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <p>Plan. Organize. Celebrate.</p>
+
+            <span>© 2026 Eventora</span>
+
+        </div>
+
+    </aside>
 
 
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- MAIN CONTENT -->
 
-        <div class="hero-content">
+    <main class="main-content">
 
-            <h1>Discover Events. Create Memories.</h1>
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+
+            <div class="header-title">
+
+                <h2>Dashboard</h2>
+
+                <p>Welcome to Eventora Management System</p>
+
+            </div>
+
+            <div class="header-brand">
+                Eventora.
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section" id="overview">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    EVENT MANAGEMENT SYSTEM
+                </span>
+
+                <h1>Welcome to Eventora!</h1>
+
+                <p>
+                    Manage your events and explore your workspace.
+                    Select your user dashboard to access the system.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD ACCESS SECTION -->
+
+        <section class="access-section">
+
+            <!-- SECTION HEADING -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Select Your Dashboard</h2>
+
+                    <p>
+                        Choose your account type to access the system.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- USER CARDS -->
+
+            <div class="user-container">
+
+
+                <!-- CUSTOMER CARD -->
+
+                <a href="customer_login.php" class="user-card">
+
+                    <div class="card-icon">
+                        ♙
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Customer</h3>
+
+                        <p>
+                            Explore upcoming events and
+                            book your favourite tickets.
+                        </p>
+
+                    </div>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <!-- ORGANIZER CARD -->
+
+                <a href="Organizer_Login.php" class="user-card">
+
+                    <div class="card-icon">
+                        ✦
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Organizer</h3>
+
+                        <p>
+                            Create, organize and manage
+                            your events efficiently.
+                        </p>
+
+                    </div>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <!-- STAFF CARD -->
+
+                <a href="StaffLogin.php" class="user-card">
+
+                    <div class="card-icon">
+                        ♧
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Staff</h3>
+
+                        <p>
+                            Manage attendees and verify
+                            event tickets.
+                        </p>
+
+                    </div>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <!-- ADMIN CARD -->
+
+                <a href="Admin_Login.php" class="user-card">
+
+                    <div class="card-icon">
+                        ⚙
+                    </div>
+
+                    <div class="card-content">
+
+                        <h3>Admin</h3>
+
+                        <p>
+                            Manage users, events and
+                            overall system activities.
+                        </p>
+
+                    </div>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
 
             <p>
-                Find and book tickets for exciting events around you.
-                Join Eventora and never miss an amazing experience.
+                © 2026 Eventora. All Rights Reserved.
             </p>
 
-        </div>
-
-    </section>
+        </footer>
 
 
-    <!-- About Section -->
-    <section class="about" id="about">
-
-        <h2>About Eventora</h2>
-
-        <p>
-            Eventora is an online event management and ticket booking
-            platform. Users can explore upcoming events, book tickets,
-            and manage their bookings easily.
-
-            Event organizers can manage their events, while administrators
-            and staff can manage the overall event activities.
-        </p>
-
-    </section>
-
-
-    <!-- Events Section -->
-    <section class="events" id="events">
-
-        <h2>Upcoming Events</h2>
-
-        <div class="event-container">
-
-            <div class="event-card">
-
-                <h3>Tech Innovation Summit</h3>
-
-                <p>Date: 15 November 2026</p>
-                <p>Location: Dhaka</p>
-                <p>Ticket Price: ৳500</p>
-
-                <a href="customer_login.php" class="btn">View Details</a>
-
-            </div>
-
-
-            <div class="event-card">
-
-                <h3>Live Music Festival</h3>
-
-                <p>Date: 20 November 2026</p>
-                <p>Location: Dhaka</p>
-                <p>Ticket Price: ৳800</p>
-
-                <a href="customer_login.php" class="btn">View Details</a>
-
-            </div>
-
-
-            <div class="event-card">
-
-                <h3>Career Development Workshop</h3>
-
-                <p>Date: 25 November 2026</p>
-                <p>Location: AIUB</p>
-                <p>Ticket Price: ৳300</p>
-
-                <a href="customer_login.php" class="btn">View Details</a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- User Roles Section -->
-    <section class="roles">
-
-        <h2>Who Can Use Eventora?</h2>
-
-        <div class="role-container">
-
-            <!-- Customer -->
-            <div class="role-card">
-
-                <a href="customer_login.php">
-                    <h3>Customer</h3>
-                </a>
-
-                <p>Explore events and book tickets easily.</p>
-
-            </div>
-
-
-            <!-- Organizer -->
-            <div class="role-card">
-
-                <a href="Organizer_Login.php">
-                    <h3>Organizer</h3>
-                </a>
-
-                <p>Create and manage your own events.</p>
-
-            </div>
-
-
-            <!-- Admin -->
-            <div class="role-card">
-
-                <a href="Admin_Login.php">
-                    <h3>Admin</h3>
-                </a>
-
-                <p>Manage users, events and overall system activities.</p>
-
-            </div>
-
-
-            <!-- Staff -->
-            <div class="role-card">
-
-                <a href="StaffLogin.php">
-                    <h3>Staff</h3>
-                </a>
-
-                <p>Verify tickets and manage attendees.</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>© 2026 Eventora. All Rights Reserved.</p>
-
-        <p>Event Management and Ticket Booking System</p>
-
-    </footer>
+    </main>
 
 </body>
+
 </html>
