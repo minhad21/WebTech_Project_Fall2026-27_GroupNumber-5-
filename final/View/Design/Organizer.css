@@ -335,3 +335,6 @@ footer p {
     }
 
 }
+.navbar {
+    display: none !important;
+}

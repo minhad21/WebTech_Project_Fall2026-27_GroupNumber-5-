@@ -5,6 +5,7 @@ session_start();
 
 require_once __DIR__ . "/../Model/db.php";
 
+
 function validateEventName($EventName)
 {
     if($EventName == "")
@@ -15,6 +16,7 @@ function validateEventName($EventName)
     return "";
 }
 
+
 function validateEventType($EventType)
 {
     if($EventType == "")
@@ -24,6 +26,7 @@ function validateEventType($EventType)
 
     return "";
 }
+
 
 function validateEventDate($EventDate)
 {
@@ -40,6 +43,7 @@ function validateEventDate($EventDate)
     return "";
 }
 
+
 function validateEventTime($EventTime)
 {
     if($EventTime == "")
@@ -49,6 +53,7 @@ function validateEventTime($EventTime)
 
     return "";
 }
+
 
 function validateEventVenue($EventVenue)
 {
@@ -60,6 +65,7 @@ function validateEventVenue($EventVenue)
     return "";
 }
 
+
 function validateGuests($NumberOfGuests)
 {
     if($NumberOfGuests == "")
@@ -67,7 +73,7 @@ function validateGuests($NumberOfGuests)
         return "Number of Guests Is Required";
     }
 
-    if(!filter_var($NumberOfGuests, FILTER_VALIDATE_INT) || $NumberOfGuests < 1)
+    if(!preg_match("/^[0-9]+$/", $NumberOfGuests) || $NumberOfGuests < 1)
     {
         return "Enter a Valid Number of Guests";
     }
@@ -94,6 +100,7 @@ $NumberOfGuestsError = "";
 $Message = "";
 
 
+// Check Session
 if(!isset($_SESSION["logged_in"]) || $_SESSION["logged_in"] != true)
 {
     header("Location: ../View/Pages/Organizer_Login.php");
@@ -110,6 +117,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     $EventVenue = trim($_POST["eventVenue"] ?? "");
     $NumberOfGuests = trim($_POST["numberOfGuests"] ?? "");
     $EventDescription = trim($_POST["eventDescription"] ?? "");
+
 
     $EventNameError = validateEventName($EventName);
     $EventTypeError = validateEventType($EventType);
