@@ -287,31 +287,34 @@ class Database {
     // =====================================
 
     public function getTicketStats()
-    {
-        $sql = "SELECT COUNT(*) AS TotalTickets,
-                       COALESCE(SUM(Check_In_Status = 'Checked In'), 0) AS CheckedIn,
-                       COALESCE(SUM(Check_In_Status = 'Pending'), 0) AS Pending
-                FROM bookings";
+{
+    $sql = "SELECT COALESCE(SUM(Ticket_Quantity), 0) AS TotalTickets,
+                   COALESCE(SUM(IF(Check_In_Status = 'Checked In', Ticket_Quantity, 0)), 0) AS CheckedIn,
+                   COALESCE(SUM(IF(Check_In_Status = 'Pending', Ticket_Quantity, 0)), 0) AS Pending
+            FROM bookings";
 
-        $result = $this->conn->query($sql);
-        $row = $result ? $result->fetch_assoc() : null;
+    $result = $this->conn->query($sql);
+    $row = $result ? $result->fetch_assoc() : null;
 
-        return [
-            "TotalTickets" => (int)($row["TotalTickets"] ?? 0),
-            "CheckedIn" => (int)($row["CheckedIn"] ?? 0),
-            "Pending" => (int)($row["Pending"] ?? 0)
-        ];
-    }
+    return [
+        "TotalTickets" => (int)($row["TotalTickets"] ?? 0),
+        "CheckedIn" => (int)($row["CheckedIn"] ?? 0),
+        "Pending" => (int)($row["Pending"] ?? 0)
+    ];
+}
 
 
     public function findTicketByReference($bookingRef)
     {
-        $sql = "SELECT Booking_Reference, Attendee_Name, Event_Name,
-                       Ticket_Quantity, Check_In_Status
-                FROM bookings
-                WHERE Booking_Reference = ?
-                LIMIT 1";
-
+        $sql = "SELECT b.Booking_Reference, b.Attendee_Name, b.Event_Name,
+               b.Ticket_Quantity, b.Check_In_Status,
+               c.Full_Name, c.Email, c.Phone_Number,
+               (SELECT SUM(x.Ticket_Quantity) FROM bookings x
+                 WHERE x.customer_id = b.customer_id) AS Customer_Total_Tickets
+        FROM bookings b
+        LEFT JOIN customer_users c ON c.id = b.customer_id
+        WHERE b.Booking_Reference = ?
+        LIMIT 1";
         $stmt = $this->conn->prepare($sql);
         if (!$stmt) return null;
 
