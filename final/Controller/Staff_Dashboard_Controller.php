@@ -136,4 +136,17 @@ if (isset($_POST["checkIn"])) {
     $Pending = $Stats["Pending"];
 }
 
+// View ticket list
+$View = "";
+$TicketList = [];
+
+if (isset($_POST["viewTickets"])) {
+
+    $View = $_POST["viewTickets"];
+
+    if (in_array($View, ["all", "checked", "pending"], true)) {
+        $TicketList = $db->getTickets($View);
+    }
+}
+
 ?>

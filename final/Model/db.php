@@ -287,22 +287,40 @@ class Database {
     // =====================================
 
     public function getTicketStats()
-{
-    $sql = "SELECT COALESCE(SUM(Ticket_Quantity), 0) AS TotalTickets,
-                   COALESCE(SUM(IF(Check_In_Status = 'Checked In', Ticket_Quantity, 0)), 0) AS CheckedIn,
-                   COALESCE(SUM(IF(Check_In_Status = 'Pending', Ticket_Quantity, 0)), 0) AS Pending
-            FROM bookings";
+    {
+        $sql = "SELECT COALESCE(SUM(Ticket_Quantity), 0) AS TotalTickets,
+                    COALESCE(SUM(IF(Check_In_Status = 'Checked In', Ticket_Quantity, 0)), 0) AS CheckedIn,
+                    COALESCE(SUM(IF(Check_In_Status = 'Pending', Ticket_Quantity, 0)), 0) AS Pending
+                FROM bookings";
 
-    $result = $this->conn->query($sql);
-    $row = $result ? $result->fetch_assoc() : null;
+        $result = $this->conn->query($sql);
+        $row = $result ? $result->fetch_assoc() : null;
 
-    return [
-        "TotalTickets" => (int)($row["TotalTickets"] ?? 0),
-        "CheckedIn" => (int)($row["CheckedIn"] ?? 0),
-        "Pending" => (int)($row["Pending"] ?? 0)
-    ];
-}
+        return [
+            "TotalTickets" => (int)($row["TotalTickets"] ?? 0),
+            "CheckedIn" => (int)($row["CheckedIn"] ?? 0),
+            "Pending" => (int)($row["Pending"] ?? 0)
+        ];
+    }
 
+    public function getTickets($view)
+    {
+        $sql = "SELECT Booking_Reference, Attendee_Name, Event_Name,
+                    Ticket_Quantity, Check_In_Status
+                FROM bookings";
+
+        if ($view == "checked") {
+            $sql .= " WHERE Check_In_Status = 'Checked In'";
+        } else if ($view == "pending") {
+            $sql .= " WHERE Check_In_Status = 'Pending'";
+        }
+
+        $sql .= " ORDER BY id";
+
+        $result = $this->conn->query($sql);
+
+        return $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+    }
 
     public function findTicketByReference($bookingRef)
     {
@@ -746,6 +764,17 @@ public function getUpcomingEvents($search = "", $category = "")
     $stmt->close();
 
     return $events;
+}
+
+public function getNextBookingReference()
+{
+    $sql = "SELECT COALESCE(MAX(CAST(SUBSTRING(Booking_Reference, 4) AS UNSIGNED)), 1000) + 1 AS NextNumber
+            FROM bookings
+            WHERE Booking_Reference REGEXP '^EVT[0-9]+$'";
+
+    $row = $this->conn->query($sql)->fetch_assoc();
+
+    return "EVT" . $row["NextNumber"];
 }
 
 // =====================================

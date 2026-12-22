@@ -183,8 +183,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $event) {
         // Generate a unique booking reference.
         try {
 
-            $bookingReference = "EVT-" .
-                strtoupper(bin2hex(random_bytes(5)));
+            $bookingReference = $db->getNextBookingReference();
 
             $bookingSaved = $db->createCustomerBooking(
                 $bookingReference,
