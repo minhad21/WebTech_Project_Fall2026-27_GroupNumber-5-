@@ -21,7 +21,7 @@ require_once __DIR__ . "/../../Controller/Admin_DashboardController.php";
             <a href="Admin_Dashboard.php">Admin</a>
             <a href="Organizer_Login.php">Organizer</a>
             <a href="../../Controller/Staff_Dashboard_Controller.php">Staff</a>
-            <a href="manager.html">Manager</a>
+            <a href="manager.html">Customer</a>
         </div>
 
         <div class="userbar">
@@ -30,7 +30,7 @@ require_once __DIR__ . "/../../Controller/Admin_DashboardController.php";
 
 
         <!-- SUMMARY -->
-        <form method="post" action="" novalidate>
+        <form method="post" action="" novalidate onsubmit="return validateSummaryForm();">
             <input type="hidden" name="action" value="update_summary">
 
             <fieldset>
@@ -64,7 +64,7 @@ require_once __DIR__ . "/../../Controller/Admin_DashboardController.php";
 
 
         <!-- MANAGE CATEGORIES -->
-        <form method="post" action="" novalidate>
+        <form method="post" action="" novalidate onsubmit="return validateCategoryForm();">
             <input type="hidden" name="action" value="add_category">
 
             <fieldset>
@@ -117,5 +117,6 @@ require_once __DIR__ . "/../../Controller/Admin_DashboardController.php";
         <div class="footer">
             <h5>&copy; 2026 Eventora - CSC 3215 Web Technologies</h5>
         </div>
+        <script src="../JavaScript/admin.js"></script>
     </body>
 </html>

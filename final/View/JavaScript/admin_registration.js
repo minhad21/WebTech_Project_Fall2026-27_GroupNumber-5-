@@ -1,34 +1,4 @@
 
-function getAdmins()
-{
-    try
-    {
-        let saved = localStorage.getItem("eventoraAdmins");
-        if(saved)
-        {
-            return JSON.parse(saved);
-        }
-    }
-    catch(e)
-    {
-    }
-    return [];
-}
-
-function saveAdmins(admins)
-{
-    try
-    {
-        localStorage.setItem("eventoraAdmins", JSON.stringify(admins));
-        return true;
-    }
-    catch(e)
-    {
-        return false;
-    }
-}
-
-
 
 function validateRegistration()
 {
@@ -39,52 +9,27 @@ function validateRegistration()
     let validPass = validateRegPassword();
     let validConfirm = validateConfirmPassword();
 
-    let Result = document.getElementById("RegisterResult");
-    Result.textContent = "";
+    document.getElementById("RegisterResult").textContent = "";
 
-    if(validName && validEmailResult && validPhoneResult && validUser && validPass && validConfirm)
-    {
-        let admins = getAdmins();
-
-        admins.push({
-            name: document.getElementById("FullName").value.trim(),
-            email: document.getElementById("AdminEmail").value.trim(),
-            phone: document.getElementById("AdminPhone").value.trim(),
-            username: document.getElementById("RegUserName").value.trim(),
-            password: document.getElementById("RegPassword").value
-        });
-
-        if(saveAdmins(admins))
-        {
-            Result.className = "success";
-            Result.textContent = "Registration Successful. Taking you to the login page...";
-            setTimeout(function () { window.location.href = "admin_login.html"; }, 1500);
-        }
-        else
-        {
-            Result.className = "error";
-            Result.textContent = "Could Not Save The Account In This Browser";
-        }
-    }
-
-    
-    return false;
+    // true = the form goes to PHP, false = stay here and show the errors
+    return validName && validEmailResult && validPhoneResult && validUser && validPass && validConfirm;
 }
 
 
 function validateFullName()
 {
-    let Name = document.getElementById("FullName").value.trim();
-    let Error = document.getElementById("FullNameError");
+    let Name = document.getElementById("Name").value.trim();
+    let Error = document.getElementById("NameError");
+    let regexpression = /^[a-zA-Z][a-zA-Z .]{2,49}$/;
 
     if(Name == "")
     {
         Error.textContent = "Enter The Full Name";
         return false;
     }
-    else if(Name.length < 3)
+    else if(!regexpression.test(Name))
     {
-        Error.textContent = "Name Must Be At Least 3 Characters";
+        Error.textContent = "Name must start with a letter and contain only letters, spaces or dots (3-50 characters)";
         return false;
     }
     else
@@ -97,7 +42,7 @@ function validateFullName()
 
 function validateEmail()
 {
-    let Email = document.getElementById("AdminEmail").value.trim();
+    let Email = document.getElementById("Email").value.trim();
     let Error = document.getElementById("EmailError");
     let regexpression = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -108,7 +53,7 @@ function validateEmail()
     }
     else if(!regexpression.test(Email))
     {
-        Error.textContent = "Please Enter The Right Email Format";
+        Error.textContent = "Enter a Valid Email Address";
         return false;
     }
     else
@@ -121,9 +66,9 @@ function validateEmail()
 
 function validatePhone()
 {
-    let Phone = document.getElementById("AdminPhone").value.trim();
+    let Phone = document.getElementById("Phone").value.trim();
     let Error = document.getElementById("PhoneError");
-    let regexpression = /^01[0-9]{9}$/;
+    let regexpression = /^(?:\+88|88)?01[3-9]\d{8}$/;
 
     if(Phone === "")
     {
@@ -132,7 +77,7 @@ function validatePhone()
     }
     else if(!regexpression.test(Phone))
     {
-        Error.textContent = "Phone Must Be 11 Digits And Start With 01";
+        Error.textContent = "Enter a valid Bangladeshi number (e.g. 01712345678 or +8801712345678)";
         return false;
     }
     else
@@ -145,32 +90,23 @@ function validatePhone()
 
 function validateRegUserName()
 {
-    let Username = document.getElementById("RegUserName").value.trim();
-    let Error = document.getElementById("RegUserNameError");
+    let Username = document.getElementById("Username").value.trim();
+    let Error = document.getElementById("UserNameError");
+    let regexpression = /^[a-zA-Z0-9_]{4,15}$/;
 
     if(Username == "")
     {
         Error.textContent = "Please Enter The Username";
         return false;
     }
-    else if(Username.length < 4 || Username.length > 15)
+    else if(!regexpression.test(Username))
     {
-        Error.textContent = "Username Must Be 4 To 15 Characters";
+        Error.textContent = "Username Must be 4-15 characters (letters, numbers, underscore)";
         return false;
     }
     else
     {
-        
-        let admins = getAdmins();
-        for(let i = 0; i < admins.length; i++)
-        {
-            if(admins[i].username.toLowerCase() === Username.toLowerCase())
-            {
-                Error.textContent = "This Username Is Already Taken";
-                return false;
-            }
-        }
-
+        // "already taken" is checked by PHP in the database
         Error.textContent = "";
         return true;
     }
@@ -179,8 +115,9 @@ function validateRegUserName()
 
 function validateRegPassword()
 {
-    let Password = document.getElementById("RegPassword").value;
-    let Error = document.getElementById("RegPasswordError");
+    let Password = document.getElementById("Password").value;
+    let Error = document.getElementById("PasswordError");
+    let regexpression = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
 
     if(Password == "")
     {
@@ -189,12 +126,12 @@ function validateRegPassword()
     }
     else if(Password.length < 8)
     {
-        Error.textContent = "Password Must Be At Least 8 Characters";
+        Error.textContent = "Password Must be at least 8 characters";
         return false;
     }
-    else if(!/[A-Z]/.test(Password) || !/[a-z]/.test(Password) || !/[0-9]/.test(Password))
+    else if(!regexpression.test(Password))
     {
-        Error.textContent = "Password Needs An Uppercase Letter, A Lowercase Letter And A Number";
+        Error.textContent = "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
         return false;
     }
     else
@@ -207,9 +144,9 @@ function validateRegPassword()
 
 function validateConfirmPassword()
 {
-    let Password = document.getElementById("RegPassword").value;
+    let Password = document.getElementById("Password").value;
     let Confirm = document.getElementById("ConfirmPassword").value;
-    let Error = document.getElementById("ConfirmError");
+    let Error = document.getElementById("ConfirmPasswordError");
 
     if(Confirm == "")
     {
@@ -231,8 +168,8 @@ function validateConfirmPassword()
 
 function clearRegisterErrors()
 {
-    let ids = ["FullNameError", "EmailError", "PhoneError", "RegUserNameError",
-               "RegPasswordError", "ConfirmError", "RegisterResult"];
+    let ids = ["NameError", "EmailError", "PhoneError", "UserNameError",
+               "PasswordError", "ConfirmPasswordError", "RegisterResult"];
 
     for(let i = 0; i < ids.length; i++)
     {

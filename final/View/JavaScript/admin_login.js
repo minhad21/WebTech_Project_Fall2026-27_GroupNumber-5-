@@ -1,26 +1,9 @@
 
-function getAdmins()
-{
-    try
-    {
-        let saved = localStorage.getItem("eventoraAdmins");
-        if(saved)
-        {
-            return JSON.parse(saved);
-        }
-    }
-    catch(e)
-    {
-    }
-    return [];
-}
-
-
 
 function validateLogin()
 {
-    let Username = document.getElementById("LoginUserName").value.trim();
-    let Password = document.getElementById("LoginPassword").value;
+    let Username = document.getElementById("username").value.trim();
+    let Password = document.getElementById("password").value;
     let UserError = document.getElementById("LoginUserNameError");
     let PassError = document.getElementById("LoginPasswordError");
     let Result = document.getElementById("LoginResult");
@@ -36,53 +19,30 @@ function validateLogin()
         UserError.textContent = "Please Enter The Username";
         ok = false;
     }
+    else if(!/^[a-zA-Z0-9_]{4,15}$/.test(Username))
+    {
+        UserError.textContent = "Username Must be 4-15 characters (letters, numbers, underscore)";
+        ok = false;
+    }
 
     if(Password == "")
     {
         PassError.textContent = "Please Enter The Password";
         ok = false;
     }
-
-    if(!ok)
+    else if(Password.length < 8)
     {
-        return false;
+        PassError.textContent = "Password Must be at least 8 characters";
+        ok = false;
+    }
+    else if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/.test(Password))
+    {
+        PassError.textContent = "Password must contain an uppercase letter, a lowercase letter, a number and a special character";
+        ok = false;
     }
 
-    
-    let admins = getAdmins();
-    let found = false;
-
-    for(let i = 0; i < admins.length; i++)
-    {
-        if(admins[i].username.toLowerCase() === Username.toLowerCase() && admins[i].password === Password)
-        {
-            found = true;
-            Username = admins[i].username;
-            break;
-        }
-    }
-
-    if(!found)
-    {
-        Result.className = "error";
-        Result.textContent = "Wrong Username Or Password. Please Register First If You Have No Account.";
-        return false;
-    }
-
-    try
-    {
-        sessionStorage.setItem("adminLoggedIn", Username);
-    }
-    catch(e)
-    {
-    }
-
-    Result.className = "success";
-    Result.textContent = "Login Successful";
-    window.location.href = "admin.html";
-
-    
-    return false;
+    // true = the form goes to PHP, false = stay here and show the errors
+    return ok;
 }
 
 
