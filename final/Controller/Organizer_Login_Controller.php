@@ -109,7 +109,8 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
             }
 
             // Redirect to Organizer Event Page
-            header("Location: Organizer_OrganizeEvent.php");
+// Redirect to Organizer My Events Page
+header("Location: Organizer_MyEvent.php");
             exit();
         }
         else

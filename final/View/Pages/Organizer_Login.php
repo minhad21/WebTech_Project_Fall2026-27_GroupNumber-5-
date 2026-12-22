@@ -71,6 +71,13 @@ include "../../Controller/Organizer_Login_Controller.php";
             <a href="Organizer_Registration.php">Create Account</a>
         </p>
 
+
+        <!-- BACK TO HOME BUTTON -->
+
+        <a href="Main_Dashboard.php" class="back-home-link">
+            Back to Home
+        </a>
+
     </section>
 
 
